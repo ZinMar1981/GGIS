@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Academics | GGIS International School</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/logo/small_logo_background.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<!-- Top Bar -->
+<div class="top-bar py-2 text-white">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white text-decoration-none" href="index.html">
+                <img src="assets/img/logo/logo_no_background.png" alt="GGIS Logo" class="top-bar-logo me-3" loading="lazy">
+                International School
+            </a>
+        </div>
+        <div>
+            <!-- Contact Info -->   
+            <i class="fas fa-phone"></i> <a class="top-bar-contact-info" href="tel:+959123456789">+95 9 123 456 789</a> <i class="fas fa-envelope ms-5"></i> <a class="top-bar-contact-info" href="mailto:info@greatestguideline.edu.mm">info@greatestguideline.edu.mm</a>
+            <span class="social-icons">                
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a>                
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">Instagram</span></a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" class="text-white fs-5" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">YouTube</span></a>
+            </span>
+        </div>
+    </div>
+</div>
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="#" id="academicsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span>Academics</span> <i class="fas fa-chevron-down ms-1"></i>
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="academicsDropdown">
+                        <li><a class="dropdown-item active" href="academics.html">Academic Overview</a></li>
+                        <li><a class="dropdown-item" href="early-years.html">Early Years</a></li>
+                        <li><a class="dropdown-item" href="primary-school.html">Primary School</a></li>
+                        <li><a class="dropdown-item" href="secondary-school.html">Secondary School</a></li>
+                        <li><a class="dropdown-item" href="ged-igcse.html">GED/IGCSE</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown ms-3">
+                    <a class="nav-link dropdown-toggle" href="#" id="admissionsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span>Admissions</span> <i class="fas fa-chevron-down ms-1"></i>
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="admissionsDropdown">
+                        <li><a class="dropdown-item" href="admissions.html">Admissions Overview</a></li>
+                        <li><a class="dropdown-item" href="admission-requirements.html">Admission Requirements</a></li>
+                        <li><a class="dropdown-item" href="scholarship.html">Scholarship</a></li>
+                        <li><a class="dropdown-item" href="faq.html">FAQ</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item ms-3"><a class="nav-link" href="studentlife.html">Student Life</a></li>
+                <li class="nav-item"><a class="nav-link" href="news-event.html">News & Events</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="galleryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span>Gallery</span> <i class="fas fa-chevron-down ms-1"></i>
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="galleryDropdown">
+                        <li><a class="dropdown-item" href="photo-gallery.html">Photo Gallery</a></li>
+                        <li><a class="dropdown-item" href="video-gallery.html">Video Gallery</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item ms-3"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+
+            <a href="register.html" class="btn btn-outline-primary px-3 me-2">Register</a>
+            <a href="login.html" class="btn btn-primary px-3">Login</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 fw-bold text-white mb-3">Academic Programs</h1>
+                <p class="lead text-white mb-0">Discover our comprehensive curriculum designed for global success</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1>Academic Programs</h1>
+            <p class="lead">Explore our learning pathways and curriculum highlights.</p>
+        </div>
+
+        <!-- Curriculum Section -->
+        <div class="mb-5">
+            <h2 class="text-center mb-4">Our Curriculum</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-globe text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-primary">International Curriculum</h5>
+                                    <p class="mb-0">We follow internationally recognized curriculum frameworks that prepare students for global success and higher education opportunities worldwide.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-brain text-success"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-success">Holistic Development</h5>
+                                    <p class="mb-0">Our curriculum balances academic excellence with social, emotional, and physical development through comprehensive learning experiences.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-language text-info"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-info">Language Programs</h5>
+                                    <p class="mb-0">Multilingual education with English as primary language, plus Myanmar language and additional foreign language options.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-laptop-code text-warning"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-warning">Technology Integration</h5>
+                                    <p class="mb-0">Modern technology and digital literacy integrated across all subjects to prepare students for the digital future.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <div class="alert alert-primary">
+                        <h5 class="alert-heading"><i class="fas fa-info-circle me-2"></i>Curriculum Framework</h5>
+                        <p class="mb-2">Our curriculum is based on internationally recognized standards and frameworks:</p>
+                        <ul class="mb-0">
+                            <li><strong>Early Years:</strong> Play-based learning following EYFS (Early Years Foundation Stage)</li>
+                            <li><strong>Primary:</strong> Core subjects with project-based learning and critical thinking development</li>
+                            <li><strong>Secondary:</strong> Subject specialization with preparation for international examinations</li>
+                            <li><strong>Advanced:</strong> University preparation with AP/IB pathway options</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Academic Programs Section -->
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card program-card">
+                    <img src="assets/img/academic_program/image_01.jpg" class="card-img-top" alt="Early Years" loading="lazy">
+                    <div class="card-body">
+                        <h5 class="card-title">Early Years</h5>
+                        <p class="card-text">Foundation learning for young minds focused on play-based and inquiry-led approaches.</p>
+                        <a href="early-years.html" class="btn btn-sm btn-primary mt-2">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card program-card">
+                    <img src="assets/img/academic_program/image_02.jpg" class="card-img-top" alt="Primary School" loading="lazy">
+                    <div class="card-body">
+                        <h5 class="card-title">Primary School</h5>
+                        <p class="card-text">Core academic development with emphasis on literacy, numeracy and character formation.</p>
+                        <a href="primary-school.html" class="btn btn-sm btn-primary mt-2">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card program-card">
+                    <img src="assets/img/academic_program/image_03.jpg" class="card-img-top" alt="Secondary School" loading="lazy">
+                    <div class="card-body">
+                        <h5 class="card-title">Secondary School</h5>
+                        <p class="card-text">Broad curriculum preparing students for international qualifications and higher education.</p>
+                        <a href="secondary-school.html" class="btn btn-sm btn-primary mt-2">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card program-card">
+                    <img src="assets/img/academic_program/image_04.jpg" class="card-img-top" alt="IGCSE/GED" loading="lazy">
+                    <div class="card-body">
+                        <h5 class="card-title">GED / IGCSE</h5>
+                        <p class="card-text">Advanced secondary qualifications and pathways for university entry and career readiness.</p>
+                        <a href="ged-igcse.html" class="btn btn-sm btn-primary mt-2">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Calendar -->
+        <section class="mt-5">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h3>Academic Calendar (2025–2026)</h3>
+                    <p class="text-muted">Overview of term dates and key academic events. Download the full calendar below.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 academic-calendar-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Term 1</h5>
+                                <p class="small text-muted">Semester dates</p>
+                                <ul>
+                                    <li>Start: 1 September 2025</li>
+                                    <li>Mid-term break: 18 October 2025</li>
+                                    <li>End: 19 December 2025</li>
+                                </ul>
+                                <p class="mt-2"><strong>Key events:</strong></p>
+                                <ul>
+                                    <li>Orientation Week: 1–5 Sep</li>
+                                    <li>Parent-Teacher Meetings: 10 Oct</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 academic-calendar-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Term 2</h5>
+                                <p class="small text-muted">Semester dates</p>
+                                <ul>
+                                    <li>Start: 5 January 2026</li>
+                                    <li>Mid-term break: 14 March 2026</li>
+                                    <li>End: 30 April 2026</li>
+                                </ul>
+                                <p class="mt-2"><strong>Key events:</strong></p>
+                                <ul>
+                                    <li>Sports Day: 20 Mar</li>
+                                    <li>Examinations: 22–30 Apr</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card h-100 academic-calendar-card">
+                            <div class="card-body">
+                                <h5 class="card-title">Term 3</h5>
+                                <p class="small text-muted">Semester dates</p>
+                                <ul>
+                                    <li>Start: 10 May 2026</li>
+                                    <li>Project Week: 15–19 June 2026</li>
+                                    <li>End: 25 July 2026</li>
+                                </ul>
+                                <p class="mt-2"><strong>Key events:</strong></p>
+                                <ul>
+                                    <li>Graduation Day: 24 Jul</li>
+                                    <li>Summer Programme Begins: 1 Aug</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="assets/docs/academic_calendar_2026.pdf" class="btn btn-outline-primary" download>Download Full Calendar (PDF)</a>
+                    <p class="small text-muted mt-2">If the PDF is not available, please add <code>assets/docs/academic_calendar_2026.pdf</code> to the project or update this link.</p>
+                </div>
+            </div>
+        </section>        
+    </div>
+</section>
+
+<!-- Assessment & Exams Section -->
+<section class="mt-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h3>Assessment & Exams</h3>
+            <p class="text-muted">Comprehensive evaluation system to track student progress and academic achievement.</p>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Grade Level</th>
+                        <th>Assessment Type</th>
+                        <th>Frequency</th>
+                        <th>Weight</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3"><strong>Early Years</strong></td>
+                        <td>Observational Assessment</td>
+                        <td>Ongoing</td>
+                        <td>40%</td>
+                        <td>Monitor developmental progress</td>
+                    </tr>
+                    <tr>
+                        <td>Portfolio Assessment</td>
+                        <td>Term-end</td>
+                        <td>30%</td>
+                        <td>Showcase learning journey</td>
+                    </tr>
+                    <tr>
+                        <td>Parent-Teacher Conferences</td>
+                        <td>Bi-termly</td>
+                        <td>30%</td>
+                        <td>Collaborative feedback</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4"><strong>Primary</strong></td>
+                        <td>Formative Assessments</td>
+                        <td>Weekly</td>
+                        <td>30%</td>
+                        <td>Regular progress monitoring</td>
+                    </tr>
+                    <tr>
+                        <td>Unit Tests</td>
+                        <td>Monthly</td>
+                        <td>25%</td>
+                        <td>Subject-specific evaluation</td>
+                    </tr>
+                    <tr>
+                        <td>Mid-term Exams</td>
+                        <td>Termly</td>
+                        <td>20%</td>
+                        <td>Comprehensive assessment</td>
+                    </tr>
+                    <tr>
+                        <td>Final Exams</td>
+                        <td>Term-end</td>
+                        <td>25%</td>
+                        <td>Cumulative evaluation</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4"><strong>Secondary</strong></td>
+                        <td>Quizzes & Assignments</td>
+                        <td>Bi-weekly</td>
+                        <td>25%</td>
+                        <td>Continuous assessment</td>
+                    </tr>
+                    <tr>
+                        <td>Projects & Presentations</td>
+                        <td>Monthly</td>
+                        <td>20%</td>
+                        <td>Practical application</td>
+                    </tr>
+                    <tr>
+                        <td>Mid-term Exams</td>
+                        <td>Termly</td>
+                        <td>25%</td>
+                        <td>Mid-year evaluation</td>
+                    </tr>
+                    <tr>
+                        <td>Final Exams</td>
+                        <td>Term-end</td>
+                        <td>30%</td>
+                        <td>Final grade determination</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3"><strong>Advanced</strong></td>
+                        <td>Internal Assessments</td>
+                        <td>Monthly</td>
+                        <td>30%</td>
+                        <td>Coursework evaluation</td>
+                    </tr>
+                    <tr>
+                        <td>Mock Exams</td>
+                        <td>Bi-termly</td>
+                        <td>30%</td>
+                        <td>External exam preparation</td>
+                    </tr>
+                    <tr>
+                        <td>External Exams</td>
+                        <td>Scheduled</td>
+                        <td>40%</td>
+                        <td>International qualifications</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Grading Scale</h5>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Grade</th>
+                                    <th>Percentage</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge bg-success">A+</span></td>
+                                    <td>90-100%</td>
+                                    <td>Outstanding</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-primary">A</span></td>
+                                    <td>80-89%</td>
+                                    <td>Excellent</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-info">B+</span></td>
+                                    <td>70-79%</td>
+                                    <td>Very Good</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-light text-dark">B</span></td>
+                                    <td>60-69%</td>
+                                    <td>Good</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-warning">C+</span></td>
+                                    <td>50-59%</td>
+                                    <td>Satisfactory</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-danger">F</span></td>
+                                    <td>Below 50%</td>
+                                    <td>Needs Improvement</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">External Examinations</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <strong>Cambridge IGCSE:</strong>
+                                <br>Subject-specific examinations at Grade 10
+                            </li>
+                            <li class="mb-2">
+                                <strong>Cambridge A-Levels:</strong>
+                                <br>Advanced level qualifications for university entry
+                            </li>
+                            <li class="mb-2">
+                                <strong>AP Exams:</strong>
+                                <br>College Board Advanced Placement tests
+                            </li>
+                            <li class="mb-2">
+                                <strong>SAT/ACT:</strong>
+                                <br>Standardized tests for US university admissions
+                            </li>
+                            <li class="mb-2">
+                                <strong>IELTS/TOEFL:</strong>
+                                <br>English proficiency for international universities
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-4">
+            <h5 class="alert-heading"><i class="fas fa-info-circle me-2"></i>Assessment Policy</h5>
+            <p class="mb-2">Our assessment approach emphasizes:</p>
+            <ul class="mb-0">
+                <li>Continuous feedback and improvement</li>
+                <li>Fair and transparent evaluation methods</li>
+                <li>Multiple assessment formats to suit different learning styles</li>
+                <li>Regular parent communication about student progress</li>
+                <li>Support for students with special assessment needs</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Back to Top Arrow -->
+<div class="container">
+    <div class="text-end mt-5 mb-5">
+        <a href="#top" class="btn btn-primary rounded-circle" style="width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center;">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="useful-links">
+                    <h5>Useful Links</h5>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home me-2"></i>Home</a></li>
+                        <li><a href="academics.html"><i class="fas fa-graduation-cap me-2"></i>Academic Programs</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-user-plus me-2"></i>Admissions</a></li>
+                        <li><a href="studentlife.html"><i class="fas fa-users me-2"></i>Student Life</a></li>
+                        <li><a href="news-event.html"><i class="fas fa-newspaper me-2"></i>News & Events</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope me-2"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact Information</h5>
+                <p class="footer-contact-info"><i class="fas fa-map-marker-alt me-3"></i> Corner of 58 & 127, Mandalay, Myanmar, 05051</p>
+                <p class="footer-contact-info"><i class="fas fa-phone me-3"></i><a href="tel:+959123456789" class="phone">+95 9 123 456 789</a></p>
+                <p class="footer-contact-info"><i class="fas fa-envelope me-3"></i><a href="mailto:info@greatestguideline.edu.mm" class="phone">info@greatestguideline.edu.mm</a></p>
+                <h6 class="mt-3"><i class="fas fa-clock me-3"></i>Office Hours</h6>
+                <p class="mb-1 ms-5">Mon–Fri: 8:00 AM – 4:30 PM</p>
+                <p class="ms-5">Sat: 9:00 AM – 1:00 PM · Sun: Closed</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe to our newsletter for the latest updates and news.</p>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address">
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                </form>
+                <div class="social-links">
+                    <h5>Follow Us</h5>
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 bg-white">
+
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2026 GGIS International School. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#" class="text-white me-3">Privacy Policy</a>
+                <a href="#" class="text-white">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
