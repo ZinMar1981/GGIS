@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Partner Upload | GGIS International School</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/logo/small_logo_background.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .upload-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .file-upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        .file-upload-area:hover {
+            border-color: var(--primary);
+            background: #e3f2fd;
+        }
+        .file-upload-area.dragover {
+            border-color: var(--primary);
+            background: #e3f2fd;
+        }
+        .preview-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        .partner-card {
+            text-align: center;
+            padding: 1rem;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background: white;
+            transition: transform 0.3s ease;
+        }
+        .partner-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .partner-logo {
+            max-height: 80px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+        .progress-section {
+            margin-top: 2rem;
+        }
+        .recent-uploads {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .upload-mode-toggle {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: #f8f9fa;
+            padding: 0.5rem;
+            border-radius: 8px;
+        }
+        .upload-mode-toggle button {
+            flex: 1;
+        }
+        .upload-mode-toggle .active {
+            background: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Top Bar -->
+<div class="top-bar py-2 text-white">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white text-decoration-none" href="index.html">
+                <img src="assets/img/logo/logo_no_background.png" alt="GGIS Logo" class="top-bar-logo me-3" loading="lazy">
+                International School
+            </a>
+        </div>
+        <div>
+            <!-- Contact Info -->   
+            <i class="fas fa-phone"></i> <a class="top-bar-contact-info" href="tel:+9509786008294">+95 09 786 008 294</a> <i class="fas fa-envelope ms-5"></i> <a class="top-bar-contact-info" href="mailto:info@greatestguideline.edu.mm">info@greatestguideline.edu.mm</a>
+            <span class="social-icons">                
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a>                
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">Instagram</span></a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" class="text-white fs-5" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">YouTube</span></a>
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Header -->
+<div class="admin-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-handshake me-3"></i>Admin Partner Upload
+                </h1>
+                <p class="lead mb-0">Upload and manage partner organizations and collaborations</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="admin-dashboard.html" class="btn btn-light me-2">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="partners.html" class="btn btn-outline-light">
+                    <i class="fas fa-eye me-2"></i>View Partners
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <!-- Upload Mode Toggle -->
+                <div class="upload-mode-toggle">
+                    <button type="button" class="btn active" id="singleUploadBtn">
+                        <i class="fas fa-plus me-2"></i>Single Partner
+                    </button>
+                    <button type="button" class="btn" id="multipleUploadBtn">
+                        <i class="fas fa-layer-group me-2"></i>Multiple Partners
+                    </button>
+                </div>
+
+                <!-- Single Partner Upload -->
+                <div id="singleUploadSection" class="upload-section">
+                    <h3 class="h3 mb-4">
+                        <i class="fas fa-plus-circle me-2 text-primary"></i>Add New Partner
+                    </h3>
+                    
+                    <form id="singlePartnerForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="partnerName" class="form-label fw-bold">Partner Name</label>
+                                    <input type="text" class="form-control" id="partnerName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="partnerCategory" class="form-label fw-bold">Category</label>
+                                    <select class="form-select" id="partnerCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="educational">Educational</option>
+                                        <option value="technology">Technology</option>
+                                        <option value="community">Community</option>
+                                        <option value="business">Business</option>
+                                        <option value="government">Government</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="partnerDescription" class="form-label fw-bold">Description</label>
+                            <textarea class="form-control" id="partnerDescription" rows="3" required></textarea>
+                            <div class="form-text">Brief description of the partnership and services provided</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="partnerWebsite" class="form-label fw-bold">Website URL (Optional)</label>
+                            <input type="url" class="form-control" id="partnerWebsite" placeholder="https://partner-website.com">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Partner Logo</label>
+                            <div class="file-upload-area" id="logoUploadArea">
+                                <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                <h5>Click to upload or drag and drop</h5>
+                                <p class="text-muted mb-0">PNG, JPG up to 10MB</p>
+                                <input type="file" id="logoFile" accept="image/*" style="display: none;">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="partnerActive" checked>
+                                <label class="form-check-label" for="partnerActive">
+                                    <strong>Active Partner</strong>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-upload me-2"></i>Upload Partner
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary">
+                                <i class="fas fa-redo me-2"></i>Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Multiple Partners Upload -->
+                <div id="multipleUploadSection" class="upload-section" style="display: none;">
+                    <h3 class="h3 mb-4">
+                        <i class="fas fa-layer-group me-2 text-primary"></i>Upload Multiple Partners
+                    </h3>
+                    
+                    <form id="multiplePartnersForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Select Multiple Partner Logos</label>
+                            <div class="file-upload-area" id="multipleLogoUploadArea">
+                                <i class="fas fa-images fa-3x text-muted mb-3"></i>
+                                <h5>Click to upload or drag and drop</h5>
+                                <p class="text-muted mb-0">PNG, JPG files up to 10MB each</p>
+                                <input type="file" id="multipleLogoFiles" accept="image/*" multiple style="display: none;">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="defaultCategory" class="form-label fw-bold">Default Category</label>
+                                    <select class="form-select" id="defaultCategory">
+                                        <option value="">Select Category</option>
+                                        <option value="educational">Educational</option>
+                                        <option value="technology">Technology</option>
+                                        <option value="community">Community</option>
+                                        <option value="business">Business</option>
+                                        <option value="government">Government</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="defaultStatus" class="form-label fw-bold">Default Status</label>
+                                    <select class="form-select" id="defaultStatus">
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="defaultDescription" class="form-label fw-bold">Default Description (Optional)</label>
+                            <textarea class="form-control" id="defaultDescription" rows="2" placeholder="This will be applied to all partners. You can edit individually later."></textarea>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-upload me-2"></i>Upload Partners
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary">
+                                <i class="fas fa-redo me-2"></i>Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Progress Section -->
+                <div class="progress-section" id="progressSection" style="display: none;">
+                    <h4 class="mb-3">Upload Progress</h4>
+                    <div class="progress mb-3">
+                        <div class="progress-bar" role="progressbar" style="width: 0%" id="uploadProgress"></div>
+                    </div>
+                    <div class="alert alert-info" id="progressMessage">
+                        <i class="fas fa-info-circle me-2"></i>Uploading partners...
+                    </div>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <h4 class="mb-3">Partner Preview</h4>
+                    <div class="row g-4" id="previewContainer">
+                        <!-- Preview items will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Recent Uploads -->
+                <div class="recent-uploads">
+                    <h3 class="h3 mb-4">
+                        <i class="fas fa-history me-2 text-primary"></i>Recent Uploads
+                    </h3>
+                    
+                    <div class="row g-4" id="recentUploadsContainer">
+                        <!-- Recent upload items will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="useful-links">
+                    <h5>Useful Links</h5>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home me-2"></i>Home</a></li>
+                        <li><a href="partners.html"><i class="fas fa-handshake me-2"></i>Partners</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope me-2"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact Information</h5>
+                <p class="footer-contact-info"><i class="fas fa-map-marker-alt me-3"></i> Corner of 58 & 127, Mandalay, Myanmar, 05051</p>
+                <p class="footer-contact-info"><i class="fas fa-phone me-3"></i><a href="tel:+9509786008294" class="phone">+95 09 786 008 294</a></p>
+                <p class="footer-contact-info"><i class="fas fa-envelope me-3"></i><a href="mailto:info@greatestguideline.edu.mm" class="phone">info@greatestguideline.edu.mm</a></p>
+                <h6 class="mt-3"><i class="fas fa-clock me-3"></i>Office Hours</h6>
+                <p class="mb-1 ms-5">Mon–Fri: 8:00 AM – 4:30 PM</p>
+                <p class="ms-5">Sat: 9:00 AM – 1:00 PM · Sun: Closed</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe to our newsletter for latest updates and news.</p>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address">
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                </form>
+                <div class="social-links">
+                    <h5>Follow Us</h5>
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 bg-white">
+
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2026 GGIS International School. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#" class="text-white me-3">Privacy Policy</a>
+                <a href="#" class="text-white">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Sample recent uploads data
+    const recentUploads = [
+        {
+            id: 1,
+            name: "Cambridge Assessment International Education",
+            category: "educational",
+            description: "International curriculum provider",
+            logo: "assets/img/logo/accrediation_logo_01.png",
+            uploadDate: new Date().toISOString(),
+            status: "active"
+        },
+        {
+            id: 2,
+            name: "Microsoft Education",
+            category: "technology",
+            description: "Digital learning solutions",
+            logo: "assets/img/logo/accrediation_logo_02.png",
+            uploadDate: new Date().toISOString(),
+            status: "active"
+        },
+        {
+            id: 3,
+            name: "Local NGOs",
+            category: "community",
+            description: "Community service programs",
+            logo: "assets/img/logo/accrediation_logo_03.png",
+            uploadDate: new Date().toISOString(),
+            status: "active"
+        }
+    ];
+
+    // Initialize recent uploads
+    displayRecentUploads();
+
+    // Upload mode toggle
+    const singleUploadBtn = document.getElementById('singleUploadBtn');
+    const multipleUploadBtn = document.getElementById('multipleUploadBtn');
+    const singleUploadSection = document.getElementById('singleUploadSection');
+    const multipleUploadSection = document.getElementById('multipleUploadSection');
+
+    singleUploadBtn.addEventListener('click', function() {
+        singleUploadBtn.classList.add('active');
+        multipleUploadBtn.classList.remove('active');
+        singleUploadSection.style.display = 'block';
+        multipleUploadSection.style.display = 'none';
+    });
+
+    multipleUploadBtn.addEventListener('click', function() {
+        multipleUploadBtn.classList.add('active');
+        singleUploadBtn.classList.remove('active');
+        multipleUploadSection.style.display = 'block';
+        singleUploadSection.style.display = 'none';
+    });
+
+    // Single partner logo upload
+    const logoUploadArea = document.getElementById('logoUploadArea');
+    const logoFile = document.getElementById('logoFile');
+
+    logoUploadArea.addEventListener('click', function() {
+        logoFile.click();
+    });
+
+    logoUploadArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.classList.add('dragover');
+    });
+
+    logoUploadArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+    });
+
+    logoUploadArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+            handleSingleLogoUpload(file);
+        }
+    });
+
+    logoFile.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            handleSingleLogoUpload(file);
+        }
+    });
+
+    function handleSingleLogoUpload(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            logoUploadArea.innerHTML = `
+                <img src="${e.target.result}" class="img-fluid mb-3" style="max-height: 150px;">
+                <h5>${file.name}</h5>
+                <p class="text-success mb-0"><i class="fas fa-check-circle me-1"></i>Logo uploaded successfully</p>
+            `;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Multiple partners logo upload
+    const multipleLogoUploadArea = document.getElementById('multipleLogoUploadArea');
+    const multipleLogoFiles = document.getElementById('multipleLogoFiles');
+
+    multipleLogoUploadArea.addEventListener('click', function() {
+        multipleLogoFiles.click();
+    });
+
+    multipleLogoUploadArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.classList.add('dragover');
+    });
+
+    multipleLogoUploadArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+    });
+
+    multipleLogoUploadArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+        const files = Array.from(e.dataTransfer.files);
+        handleMultipleLogoUpload(files);
+    });
+
+    multipleLogoFiles.addEventListener('change', function(e) {
+        const files = Array.from(e.target.files);
+        handleMultipleLogoUpload(files);
+    });
+
+    function handleMultipleLogoUpload(files) {
+        const imageFiles = files.filter(file => file.type.startsWith('image/'));
+        
+        if (imageFiles.length > 0) {
+            multipleLogoUploadArea.innerHTML = `
+                <div class="text-center">
+                    <i class="fas fa-images fa-3x text-success mb-3"></i>
+                    <h5>${imageFiles.length} images selected</h5>
+                    <p class="text-success mb-0"><i class="fas fa-check-circle me-1"></i>Ready to upload</p>
+                </div>
+            `;
+        }
+    }
+
+    // Single partner form submission
+    document.getElementById('singlePartnerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            name: document.getElementById('partnerName').value,
+            category: document.getElementById('partnerCategory').value,
+            description: document.getElementById('partnerDescription').value,
+            website: document.getElementById('partnerWebsite').value,
+            logo: logoFile.files[0],
+            status: document.getElementById('partnerActive').checked ? 'active' : 'inactive'
+        };
+
+        // Show progress
+        showProgress('Uploading single partner...');
+
+        // Simulate upload process
+        setTimeout(() => {
+            hideProgress();
+            showSuccess('Partner uploaded successfully!');
+            
+            // Add to recent uploads
+            const newPartner = {
+                id: recentUploads.length + 1,
+                name: formData.name,
+                category: formData.category,
+                description: formData.description,
+                logo: 'assets/img/logo/accrediation_logo_01.png', // Placeholder
+                uploadDate: new Date().toISOString(),
+                status: formData.status
+            };
+            recentUploads.unshift(newPartner);
+            displayRecentUploads();
+            
+            // Reset form
+            this.reset();
+            logoUploadArea.innerHTML = `
+                <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                <h5>Click to upload or drag and drop</h5>
+                <p class="text-muted mb-0">PNG, JPG up to 10MB</p>
+                <input type="file" id="logoFile" accept="image/*" style="display: none;">
+            `;
+        }, 2000);
+    });
+
+    // Multiple partners form submission
+    document.getElementById('multiplePartnersForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const files = Array.from(multipleLogoFiles.files);
+        const imageFiles = files.filter(file => file.type.startsWith('image/'));
+        
+        if (imageFiles.length === 0) {
+            showError('Please select at least one image file.');
+            return;
+        }
+
+        // Show progress
+        showProgress(`Uploading ${imageFiles.length} partners...`);
+
+        // Simulate upload process
+        setTimeout(() => {
+            hideProgress();
+            showSuccess(`${imageFiles.length} partners uploaded successfully!`);
+            
+            // Add to recent uploads
+            imageFiles.forEach((file, index) => {
+                const newPartner = {
+                    id: recentUploads.length + index + 1,
+                    name: `Partner ${recentUploads.length + index + 1}`,
+                    category: document.getElementById('defaultCategory').value || 'educational',
+                    description: document.getElementById('defaultDescription').value || 'Partner organization',
+                    logo: 'assets/img/logo/accrediation_logo_01.png', // Placeholder
+                    uploadDate: new Date().toISOString(),
+                    status: document.getElementById('defaultStatus').value
+                };
+                recentUploads.unshift(newPartner);
+            });
+            displayRecentUploads();
+            
+            // Reset form
+            this.reset();
+            multipleLogoUploadArea.innerHTML = `
+                <i class="fas fa-images fa-3x text-muted mb-3"></i>
+                <h5>Click to upload or drag and drop</h5>
+                <p class="text-muted mb-0">PNG, JPG files up to 10MB each</p>
+                <input type="file" id="multipleLogoFiles" accept="image/*" multiple style="display: none;">
+            `;
+        }, 3000);
+    });
+
+    function showProgress(message) {
+        const progressSection = document.getElementById('progressSection');
+        const progressMessage = document.getElementById('progressMessage');
+        const uploadProgress = document.getElementById('uploadProgress');
+        
+        progressSection.style.display = 'block';
+        progressMessage.innerHTML = `<i class="fas fa-info-circle me-2"></i>${message}`;
+        
+        // Animate progress bar
+        let progress = 0;
+        const interval = setInterval(() => {
+            progress += 10;
+            uploadProgress.style.width = progress + '%';
+            if (progress >= 90) {
+                clearInterval(interval);
+            }
+        }, 200);
+    }
+
+    function hideProgress() {
+        const progressSection = document.getElementById('progressSection');
+        const uploadProgress = document.getElementById('uploadProgress');
+        
+        uploadProgress.style.width = '100%';
+        setTimeout(() => {
+            progressSection.style.display = 'none';
+            uploadProgress.style.width = '0%';
+        }, 500);
+    }
+
+    function showSuccess(message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
+        alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        alertDiv.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        setTimeout(function() {
+            alertDiv.remove();
+        }, 5000);
+    }
+
+    function showError(message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-danger alert-dismissible fade show position-fixed';
+        alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        alertDiv.innerHTML = `
+            <i class="fas fa-exclamation-triangle me-2"></i>${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        setTimeout(function() {
+            alertDiv.remove();
+        }, 5000);
+    }
+
+    function displayRecentUploads() {
+        const container = document.getElementById('recentUploadsContainer');
+        container.innerHTML = '';
+        
+        recentUploads.slice(0, 6).forEach(partner => {
+            const partnerCard = document.createElement('div');
+            partnerCard.className = 'col-6 col-md-4 col-lg-3';
+            partnerCard.innerHTML = `
+                <div class="partner-card">
+                    <img src="${partner.logo}" alt="${partner.name}" class="partner-logo">
+                    <h6 class="partner-name">${partner.name}</h6>
+                    <p class="text-muted small">${partner.description}</p>
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <span class="badge bg-primary">${partner.category}</span>
+                        <span class="badge ${partner.status === 'active' ? 'bg-success' : 'bg-secondary'}">${partner.status}</span>
+                    </div>
+                </div>
+            `;
+            container.appendChild(partnerCard);
+        });
+    }
+});
+</script>
+
+</body>
+</html>

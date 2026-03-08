@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Testimonial Upload | GGIS International School</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/logo/small_logo_background.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .upload-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .file-upload-area {
+            border: 3px dashed var(--primary);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .file-upload-area:hover {
+            border-color: var(--secondary);
+            background: #e3f2fd;
+        }
+        .file-upload-area.dragover {
+            border-color: var(--secondary);
+            background: #e3f2fd;
+        }
+        .preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background: white;
+        }
+        .preview-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .preview-item .testimonial-info {
+            padding: 1rem;
+            background: #f8f9fa;
+        }
+        .preview-item .testimonial-info h6 {
+            margin: 0;
+            color: #333;
+        }
+        .preview-item .testimonial-info small {
+            color: #666;
+        }
+        .preview-item .testimonial-info p {
+            margin: 0.5rem 0 0 0;
+            font-size: 0.875rem;
+            font-style: italic;
+            color: #555;
+        }
+        .preview-item .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(220,53,69,0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        .preview-item .remove-btn:hover {
+            background: rgba(220,53,69,1);
+        }
+        .grade-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #f8f9fa;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin: 0.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .grade-badge.selected {
+            background: var(--primary);
+            color: white;
+        }
+        .grade-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .progress-container {
+            display: none;
+        }
+        .recent-testimonials {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .recent-testimonial {
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #f8f9fa;
+            border-radius: 0 8px 8px 0;
+        }
+        .recent-testimonial.inactive {
+            border-left-color: #dc3545;
+            opacity: 0.7;
+        }
+        .recent-testimonial.active {
+            border-left-color: #28a745;
+        }
+        .character-count {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        .testimonial-preview {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid #dee2e6;
+        }
+        .testimonial-preview h5 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .testimonial-preview .card {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        .testimonial-preview .card-text {
+            font-style: italic;
+        }
+        .status-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        .upload-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .upload-options .btn {
+            flex: 1;
+        }
+        .single-upload, .multiple-upload {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Top Bar -->
+<div class="top-bar py-2 text-white">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white text-decoration-none" href="index.html">
+                <img src="assets/img/logo/logo_no_background.png" alt="GGIS Logo" class="top-bar-logo me-3" loading="lazy">
+                International School
+            </a>
+        </div>
+        <div>
+            <!-- Contact Info -->   
+            <i class="fas fa-phone"></i> <a class="top-bar-contact-info" href="tel:+9509786008294">+95 09 786 008 294</a> <i class="fas fa-envelope ms-5"></i> <a class="top-bar-contact-info" href="mailto:info@greatestguideline.edu.mm">info@greatestguideline.edu.mm</a>
+            <span class="social-icons">                
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a>                
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">Instagram</span></a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" class="text-white fs-5" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">YouTube</span></a>
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Header -->
+<div class="admin-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-quote-left me-3"></i>Admin Testimonial Upload
+                </h1>
+                <p class="lead mb-0">Manage student testimonials and reviews</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="admin-dashboard.html" class="btn btn-light me-2">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="index.html" class="btn btn-outline-light">
+                    <i class="fas fa-eye me-2"></i>View Page
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <!-- Upload Form Section -->
+                <div class="upload-section">
+                    <h2 class="h3 mb-4">
+                        <i class="fas fa-plus-circle me-2 text-primary"></i>Add Student Testimonial
+                    </h2>
+                    
+                    <form id="testimonialUploadForm" enctype="multipart/form-data">
+                        <!-- Upload Type Selection -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Upload Type</label>
+                            <div class="upload-options">
+                                <button type="button" class="btn btn-outline-primary" id="singleUploadBtn">
+                                    <i class="fas fa-user me-2"></i>Single Testimonial
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" id="multipleUploadBtn">
+                                    <i class="fas fa-users me-2"></i>Multiple Testimonials
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Single Testimonial Upload -->
+                        <div class="single-upload" id="singleUploadSection">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="studentName" class="form-label fw-bold">Student Name</label>
+                                        <input type="text" class="form-control" id="studentName" name="name" placeholder="e.g., Aung Min" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="studentGrade" class="form-label fw-bold">Grade/Status</label>
+                                        <select class="form-select" id="studentGrade" name="grade" required>
+                                            <option value="">Select Grade/Status</option>
+                                            <option value="Grade 1">Grade 1</option>
+                                            <option value="Grade 2">Grade 2</option>
+                                            <option value="Grade 3">Grade 3</option>
+                                            <option value="Grade 4">Grade 4</option>
+                                            <option value="Grade 5">Grade 5</option>
+                                            <option value="Grade 6">Grade 6</option>
+                                            <option value="Grade 7">Grade 7</option>
+                                            <option value="Grade 8">Grade 8</option>
+                                            <option value="Grade 9">Grade 9</option>
+                                            <option value="Grade 10">Grade 10</option>
+                                            <option value="Grade 11">Grade 11</option>
+                                            <option value="Grade 12">Grade 12</option>
+                                            <option value="Alumni">Alumni</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="testimonialText" class="form-label fw-bold">Testimonial</label>
+                                <textarea class="form-control" id="testimonialText" name="testimonial" rows="4" placeholder="Enter the student's testimonial" required></textarea>
+                                <div class="character-count">
+                                    <span id="testimonialCharCount">0</span> / 300 characters
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="graduationYear" class="form-label fw-bold">Graduation Year (For Alumni)</label>
+                                <input type="text" class="form-control" id="graduationYear" name="graduationYear" placeholder="e.g., Class of 2024">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Student Photo</label>
+                                <div class="file-upload-area" id="studentPhotoUpload">
+                                    <i class="fas fa-user-circle fa-3x text-primary mb-3"></i>
+                                    <h5>Click to upload student photo</h5>
+                                    <p class="text-muted">or drag & drop image here</p>
+                                    <small class="text-muted">Recommended: Square image, at least 200x200px</small>
+                                    <input type="file" id="studentPhotoFile" name="photo" accept="image/*" style="display: none;">
+                                </div>
+                                <div class="preview-container" id="studentPhotoPreview"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="status-toggle">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="testimonialActive" name="active" checked>
+                                        <label class="form-check-label" for="testimonialActive">
+                                            <strong>Active Testimonial</strong>
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">Uncheck to hide this testimonial from public view</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Multiple Testimonials Upload -->
+                        <div class="multiple-upload" id="multipleUploadSection">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Upload Multiple Testimonials</label>
+                                <div class="file-upload-area" id="multipleTestimonialUpload">
+                                    <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                                    <h5>Drag & Drop Multiple Testimonials</h5>
+                                    <p class="text-muted">Upload a CSV file with student testimonials</p>
+                                    <small class="text-muted">CSV format: Name, Grade, Testimonial, Graduation Year (optional)</small>
+                                    <input type="file" id="multipleTestimonialFile" name="multipleTestimonials" accept=".csv" style="display: none;">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="defaultActiveStatus" class="form-label fw-bold">Default Status for All Testimonials</label>
+                                <select class="form-select" id="defaultActiveStatus" name="defaultActiveStatus">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial Preview -->
+                        <div class="testimonial-preview" id="testimonialPreview" style="display: none;">
+                            <h5><i class="fas fa-eye me-2"></i>Testimonial Preview</h5>
+                            <div class="card">
+                                <div class="card-body d-flex flex-column">
+                                    <p class="card-text flex-grow-1" id="previewTestimonial">Testimonial text will appear here...</p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <img src="https://via.placeholder.com/56x56?text=Student" alt="Student" class="rounded-circle me-3" width="56" height="56" id="previewPhoto">
+                                        <div>
+                                            <strong id="previewName">Student Name</strong>
+                                            <div class="small text-muted" id="previewGrade">Grade</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="progress-container" id="progressContainer">
+                            <div class="progress">
+                                <div class="progress-bar" id="progressBar" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <p class="text-center mt-2 mb-0" id="progressText">Uploading...</p>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <button type="button" class="btn btn-outline-secondary" id="clearBtn">
+                                    <i class="fas fa-times me-2"></i>Clear Form
+                                </button>
+                                <button type="button" class="btn btn-outline-info" id="previewBtn">
+                                    <i class="fas fa-eye me-2"></i>Preview
+                                </button>
+                            </div>
+                            <div>
+                                <a href="index.html" class="btn btn-outline-primary me-2">
+                                    <i class="fas fa-quote-left me-2"></i>View Testimonials
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>Save Testimonial
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Recent Testimonials Section -->
+                <div class="upload-section">
+                    <h3 class="h3 mb-4">
+                        <i class="fas fa-history me-2 text-primary"></i>Recent Testimonials
+                    </h3>
+                    <div class="recent-testimonials" id="recentTestimonials">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-inbox fa-3x mb-3"></i>
+                            <p>No recent testimonials</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="useful-links">
+                    <h5>Useful Links</h5>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home me-2"></i>Home</a></li>
+                        <li><a href="academics.html"><i class="fas fa-graduation-cap me-2"></i>Academic Programs</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-user-plus me-2"></i>Admissions</a></li>
+                        <li><a href="studentlife.html"><i class="fas fa-users me-2"></i>Student Life</a></li>
+                        <li><a href="news-event.html"><i class="fas fa-newspaper me-2"></i>News & Events</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope me-2"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact Information</h5>
+                <p class="footer-contact-info"><i class="fas fa-map-marker-alt me-3"></i> Corner of 58 & 127, Mandalay, Myanmar, 05051</p>
+                <p class="footer-contact-info"><i class="fas fa-phone me-3"></i><a href="tel:+9509786008294" class="phone">+95 09 786 008 294</a></p>
+                <p class="footer-contact-info"><i class="fas fa-envelope me-3"></i><a href="mailto:info@greatestguideline.edu.mm" class="phone">info@greatestguideline.edu.mm</a></p>
+                <h6 class="mt-3"><i class="fas fa-clock me-3"></i>Office Hours</h6>
+                <p class="mb-1 ms-5">Mon–Fri: 8:00 AM – 4:30 PM</p>
+                <p class="ms-5">Sat: 9:00 AM – 1:00 PM · Sun: Closed</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe to our newsletter for latest updates and news.</p>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address">
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                </form>
+                <div class="social-links">
+                    <h5>Follow Us</h5>
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 bg-white">
+
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2026 GGIS International School. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#" class="text-white me-3">Privacy Policy</a>
+                <a href="#" class="text-white">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Upload type selection
+    const singleUploadBtn = document.getElementById('singleUploadBtn');
+    const multipleUploadBtn = document.getElementById('multipleUploadBtn');
+    const singleUploadSection = document.getElementById('singleUploadSection');
+    const multipleUploadSection = document.getElementById('multipleUploadSection');
+    
+    let currentUploadType = 'single';
+    let selectedPhoto = null;
+
+    // Single upload button
+    singleUploadBtn.addEventListener('click', function() {
+        setUploadType('single');
+    });
+
+    // Multiple upload button
+    multipleUploadBtn.addEventListener('click', function() {
+        setUploadType('multiple');
+    });
+
+    function setUploadType(type) {
+        currentUploadType = type;
+        
+        // Reset button states
+        singleUploadBtn.classList.remove('btn-primary');
+        singleUploadBtn.classList.add('btn-outline-primary');
+        multipleUploadBtn.classList.remove('btn-primary');
+        multipleUploadBtn.classList.add('btn-outline-primary');
+        
+        // Hide all sections
+        singleUploadSection.style.display = 'none';
+        multipleUploadSection.style.display = 'none';
+        
+        // Show relevant section and activate button
+        if (type === 'single') {
+            singleUploadSection.style.display = 'block';
+            singleUploadBtn.classList.remove('btn-outline-primary');
+            singleUploadBtn.classList.add('btn-primary');
+        } else if (type === 'multiple') {
+            multipleUploadSection.style.display = 'block';
+            multipleUploadBtn.classList.remove('btn-outline-primary');
+            multipleUploadBtn.classList.add('btn-primary');
+        }
+    }
+
+    // Initialize with single upload
+    setUploadType('single');
+
+    // Character counter for testimonial
+    const testimonialText = document.getElementById('testimonialText');
+    const testimonialCharCount = document.getElementById('testimonialCharCount');
+    
+    testimonialText.addEventListener('input', function() {
+        const count = this.value.length;
+        testimonialCharCount.textContent = count;
+        if (count > 300) {
+            this.value = this.value.substring(0, 300);
+            testimonialCharCount.textContent = 300;
+        }
+    });
+
+    // Student photo upload
+    const studentPhotoUpload = document.getElementById('studentPhotoUpload');
+    const studentPhotoFile = document.getElementById('studentPhotoFile');
+    const studentPhotoPreview = document.getElementById('studentPhotoPreview');
+
+    studentPhotoUpload.addEventListener('click', function() {
+        studentPhotoFile.click();
+    });
+
+    studentPhotoFile.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file && file.type.startsWith('image/')) {
+            selectedPhoto = file;
+            displayStudentPhotoPreview(file);
+        }
+    });
+
+    // Drag and drop for student photo
+    studentPhotoUpload.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.classList.add('dragover');
+    });
+
+    studentPhotoUpload.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+    });
+
+    studentPhotoUpload.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+            selectedPhoto = file;
+            displayStudentPhotoPreview(file);
+        }
+    });
+
+    function displayStudentPhotoPreview(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            studentPhotoPreview.innerHTML = `
+                <div class="preview-item">
+                    <img src="${e.target.result}" alt="Student Photo">
+                    <div class="testimonial-info">
+                        <h6>${document.getElementById('studentName').value || 'Student Name'}</h6>
+                        <small>${document.getElementById('studentGrade').value || 'Grade'}</small>
+                        <p>"${document.getElementById('testimonialText').value || 'Testimonial text...'}"</p>
+                    </div>
+                    <button type="button" class="remove-btn" onclick="removeStudentPhoto()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    window.removeStudentPhoto = function() {
+        selectedPhoto = null;
+        studentPhotoFile.value = '';
+        studentPhotoPreview.innerHTML = '';
+    };
+
+    // Multiple testimonials CSV upload
+    const multipleTestimonialUpload = document.getElementById('multipleTestimonialUpload');
+    const multipleTestimonialFile = document.getElementById('multipleTestimonialFile');
+
+    multipleTestimonialUpload.addEventListener('click', function() {
+        multipleTestimonialFile.click();
+    });
+
+    multipleTestimonialUpload.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.classList.add('dragover');
+    });
+
+    multipleTestimonialUpload.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+    });
+
+    multipleTestimonialUpload.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type === 'text/csv') {
+            multipleTestimonialFile.files = e.dataTransfer.files;
+        }
+    });
+
+    // Preview functionality
+    const previewBtn = document.getElementById('previewBtn');
+    const testimonialPreview = document.getElementById('testimonialPreview');
+    let previewVisible = false;
+
+    previewBtn.addEventListener('click', function() {
+        if (!previewVisible) {
+            updateTestimonialPreview();
+            testimonialPreview.style.display = 'block';
+            previewBtn.innerHTML = '<i class="fas fa-eye-slash me-2"></i>Hide Preview';
+            previewVisible = true;
+        } else {
+            testimonialPreview.style.display = 'none';
+            previewBtn.innerHTML = '<i class="fas fa-eye me-2"></i>Preview';
+            previewVisible = false;
+        }
+    });
+
+    function updateTestimonialPreview() {
+        const name = document.getElementById('studentName').value || 'Student Name';
+        const grade = document.getElementById('studentGrade').value || 'Grade';
+        const testimonial = document.getElementById('testimonialText').value || 'Testimonial text will appear here...';
+        
+        document.getElementById('previewName').textContent = name;
+        document.getElementById('previewGrade').textContent = grade;
+        document.getElementById('previewTestimonial').textContent = `"${testimonial}"`;
+        
+        if (selectedPhoto) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('previewPhoto').src = e.target.result;
+            };
+            reader.readAsDataURL(selectedPhoto);
+        }
+    }
+
+    // Clear form
+    document.getElementById('clearBtn').addEventListener('click', function() {
+        document.getElementById('testimonialUploadForm').reset();
+        removeStudentPhoto();
+        testimonialCharCount.textContent = '0';
+        testimonialPreview.style.display = 'none';
+        previewBtn.innerHTML = '<i class="fas fa-eye me-2"></i>Preview';
+        previewVisible = false;
+        setUploadType('single');
+    });
+
+    // Form submission
+    const testimonialForm = document.getElementById('testimonialUploadForm');
+    testimonialForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let isValid = true;
+        let errorMessage = '';
+
+        if (currentUploadType === 'single') {
+            if (!document.getElementById('studentName').value) {
+                isValid = false;
+                errorMessage = 'Please enter student name.';
+            } else if (!document.getElementById('studentGrade').value) {
+                isValid = false;
+                errorMessage = 'Please select student grade.';
+            } else if (!document.getElementById('testimonialText').value) {
+                isValid = false;
+                errorMessage = 'Please enter testimonial text.';
+            } else if (!selectedPhoto) {
+                isValid = false;
+                errorMessage = 'Please upload student photo.';
+            }
+        } else if (currentUploadType === 'multiple') {
+            if (!multipleTestimonialFile.files[0]) {
+                isValid = false;
+                errorMessage = 'Please select a CSV file with testimonials.';
+            }
+        }
+
+        if (!isValid) {
+            alert(errorMessage);
+            return;
+        }
+
+        // Show progress
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        
+        progressContainer.style.display = 'block';
+        let progress = 0;
+        
+        // Simulate upload progress
+        const interval = setInterval(function() {
+            progress += Math.random() * 10;
+            if (progress > 100) progress = 100;
+            
+            progressBar.style.width = progress + '%';
+            progressText.textContent = `Uploading... ${Math.round(progress)}%`;
+            
+            if (progress >= 100) {
+                clearInterval(interval);
+                progressText.textContent = 'Upload completed successfully!';
+                
+                // Add to recent testimonials
+                addToRecentTestimonials();
+                
+                // Reset after delay
+                setTimeout(function() {
+                    document.getElementById('clearBtn').click();
+                    progressContainer.style.display = 'none';
+                    progressBar.style.width = '0%';
+                    progressText.textContent = 'Uploading...';
+                    
+                    // Show success message
+                    showSuccessMessage('Testimonial uploaded successfully!');
+                }, 1000);
+            }
+        }, 200);
+    });
+
+    // Add to recent testimonials
+    function addToRecentTestimonials() {
+        const recentTestimonials = document.getElementById('recentTestimonials');
+        
+        // Remove empty state if exists
+        const emptyState = recentTestimonials.querySelector('.text-center');
+        if (emptyState) {
+            emptyState.remove();
+        }
+        
+        const testimonialDiv = document.createElement('div');
+        testimonialDiv.className = 'recent-testimonial active';
+        
+        const name = document.getElementById('studentName').value;
+        const grade = document.getElementById('studentGrade').value;
+        const testimonial = document.getElementById('testimonialText').value;
+        const isActive = document.getElementById('testimonialActive').checked;
+        
+        testimonialDiv.innerHTML = `
+            <div class="d-flex justify-content-between align-items-start">
+                <div class="flex-grow-1">
+                    <h6 class="mb-1">
+                        <i class="fas fa-quote-left me-2"></i>${name}
+                    </h6>
+                    <p class="mb-2 fst-italic">"${testimonial}"</p>
+                    <div class="mb-2">
+                        <span class="badge bg-primary">${grade}</span>
+                        ${isActive ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-warning">Inactive</span>'}
+                    </div>
+                    <small class="text-muted">
+                        Added: ${new Date().toLocaleString()}
+                    </small>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary" onclick="editTestimonial(this)">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="this.closest('.recent-testimonial').remove()">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        recentTestimonials.insertBefore(testimonialDiv, recentTestimonials.firstChild);
+        
+        // Keep only last 10 testimonials
+        const testimonials = recentTestimonials.querySelectorAll('.recent-testimonial');
+        if (testimonials.length > 10) {
+            testimonials[testimonials.length - 1].remove();
+        }
+    }
+
+    // Edit testimonial (placeholder function)
+    window.editTestimonial = function(button) {
+        alert('Edit functionality would be implemented here. This would load testimonial data back into the form.');
+    };
+
+    // Show success message
+    function showSuccessMessage(message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success alert-dismissible fade show';
+        alertDiv.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        const firstSection = document.querySelector('.upload-section');
+        firstSection.insertBefore(alertDiv, firstSection.firstChild);
+        
+        // Remove alert after 5 seconds
+        setTimeout(function() {
+            alertDiv.remove();
+        }, 5000);
+    }
+});
+</script>
+
+</body>
+</html>

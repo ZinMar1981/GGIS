@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin FAQ Management | GGIS International School</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/logo/small_logo_background.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .manage-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .faq-item {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        .faq-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .faq-item-header {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .faq-item-content {
+            padding: 1rem;
+        }
+        .category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .priority-high {
+            background: #dc3545;
+            color: white;
+        }
+        .priority-medium {
+            background: #ffc107;
+            color: #212529;
+        }
+        .priority-low {
+            background: #28a745;
+            color: white;
+        }
+        .status-active {
+            background: #28a745;
+            color: white;
+        }
+        .status-inactive {
+            background: #6c757d;
+            color: white;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .search-filter {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .edit-modal .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .bulk-actions {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .table-responsive {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .stats-card {
+            border-left: 4px solid var(--primary);
+            background: #f8f9fa;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Top Bar -->
+<div class="top-bar py-2 text-white">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white text-decoration-none" href="index.html">
+                <img src="assets/img/logo/logo_no_background.png" alt="GGIS Logo" class="top-bar-logo me-3" loading="lazy">
+                International School
+            </a>
+        </div>
+        <div>
+            <!-- Contact Info -->   
+            <i class="fas fa-phone"></i> <a class="top-bar-contact-info" href="tel:+9509786008294">+95 09 786 008 294</a> <i class="fas fa-envelope ms-5"></i> <a class="top-bar-contact-info" href="mailto:info@greatestguideline.edu.mm">info@greatestguideline.edu.mm</a>
+            <span class="social-icons">                
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a>                
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">Instagram</span></a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" class="text-white fs-5" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">YouTube</span></a>
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Header -->
+<div class="admin-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-cogs me-3"></i>Admin FAQ Management
+                </h1>
+                <p class="lead mb-0">Edit, delete, and manage all FAQ posts</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="admin-dashboard.html" class="btn btn-light me-2">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="admin-faq-upload.html" class="btn btn-outline-light">
+                    <i class="fas fa-plus me-2"></i>Add FAQ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <!-- Statistics Overview -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-question-circle text-primary"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="totalFaqs">18</h3>
+                                    <small class="text-muted">Total FAQs</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="activeFaqs">15</h3>
+                                    <small class="text-muted">Active</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-pause-circle text-warning"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="inactiveFaqs">3</h3>
+                                    <small class="text-muted">Inactive</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-tags text-info"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="totalCategories">4</h3>
+                                    <small class="text-muted">Categories</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="search-filter">
+                    <div class="row align-items-end">
+                        <div class="col-md-3">
+                            <label for="searchInput" class="form-label fw-bold">Search FAQs</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="searchInput" placeholder="Search questions or answers...">
+                                <button class="btn btn-outline-secondary" type="button" id="clearSearch">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="categoryFilter" class="form-label fw-bold">Category</label>
+                            <select class="form-select" id="categoryFilter">
+                                <option value="">All Categories</option>
+                                <option value="admissions">Admissions & Enrollment</option>
+                                <option value="academic">Academic Programs</option>
+                                <option value="school-life">School Life & Services</option>
+                                <option value="community">Community & Parent Involvement</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="statusFilter" class="form-label fw-bold">Status</label>
+                            <select class="form-select" id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="priorityFilter" class="form-label fw-bold">Priority</label>
+                            <select class="form-select" id="priorityFilter">
+                                <option value="">All Priorities</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="sortBy" class="form-label fw-bold">Sort By</label>
+                            <select class="form-select" id="sortBy">
+                                <option value="order">Display Order</option>
+                                <option value="question">Question (A-Z)</option>
+                                <option value="category">Category</option>
+                                <option value="priority">Priority</option>
+                                <option value="created">Created Date</option>
+                                <option value="updated">Last Updated</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="bulk-actions" id="bulkActions" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="me-3"><strong>Selected: <span id="selectedCount">0</span> items</strong></span>
+                            <button class="btn btn-success btn-sm me-2" id="bulkActivate">
+                                <i class="fas fa-check me-1"></i>Activate
+                            </button>
+                            <button class="btn btn-warning btn-sm me-2" id="bulkDeactivate">
+                                <i class="fas fa-pause me-1"></i>Deactivate
+                            </button>
+                            <button class="btn btn-danger btn-sm" id="bulkDelete">
+                                <i class="fas fa-trash me-1"></i>Delete Selected
+                            </button>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm" id="clearSelection">
+                            <i class="fas fa-times me-1"></i>Clear Selection
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FAQ List Section -->
+                <div class="manage-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="h3 mb-0">
+                            <i class="fas fa-list me-2 text-primary"></i>FAQ List
+                        </h3>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-2" id="selectAll">
+                                <i class="fas fa-check-square me-1"></i>Select All
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="refreshList">
+                                <i class="fas fa-sync-alt me-1"></i>Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="40">
+                                        <input type="checkbox" class="form-check-input" id="selectAllCheckbox">
+                                    </th>
+                                    <th>Question</th>
+                                    <th width="150">Category</th>
+                                    <th width="80">Priority</th>
+                                    <th width="80">Status</th>
+                                    <th width="100">Order</th>
+                                    <th width="120">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="faqTableBody">
+                                <!-- FAQ items will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav aria-label="FAQ pagination">
+                        <ul class="pagination justify-content-center" id="pagination">
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Edit FAQ Modal -->
+<div class="modal fade" id="editFaqModal" tabindex="-1" aria-labelledby="editFaqModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editFaqModalLabel">
+                    <i class="fas fa-edit me-2"></i>Edit FAQ
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body edit-modal">
+                <form id="editFaqForm">
+                    <input type="hidden" id="editFaqId">
+                    
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label for="editCategory" class="form-label fw-bold">Category</label>
+                                <select class="form-select" id="editCategory" required>
+                                    <option value="">Choose a category</option>
+                                    <option value="admissions">Admissions & Enrollment</option>
+                                    <option value="academic">Academic Programs</option>
+                                    <option value="school-life">School Life & Services</option>
+                                    <option value="community">Community & Parent Involvement</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="editPriority" class="form-label fw-bold">Priority</label>
+                                <select class="form-select" id="editPriority">
+                                    <option value="low">Low</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editQuestion" class="form-label fw-bold">Question</label>
+                        <textarea class="form-control" id="editQuestion" rows="2" required></textarea>
+                        <div class="character-count">
+                            <span id="editQuestionCount">0</span> / 150 characters
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editAnswer" class="form-label fw-bold">Answer</label>
+                        <textarea class="form-control" id="editAnswer" rows="5" required></textarea>
+                        <div class="character-count">
+                            <span id="editAnswerCount">0</span> / 1000 characters
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editOrder" class="form-label fw-bold">Display Order</label>
+                                <input type="number" class="form-control" id="editOrder" min="1">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editTags" class="form-label fw-bold">Tags</label>
+                                <input type="text" class="form-control" id="editTags" placeholder="admission, enrollment">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="editActive">
+                            <label class="form-check-label" for="editActive">
+                                <strong>Active FAQ</strong>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveFaqChanges">
+                    <i class="fas fa-save me-2"></i>Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">
+                    <i class="fas fa-trash me-2 text-danger"></i>Confirm Delete
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this FAQ?</p>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Warning:</strong> This action cannot be undone.
+                </div>
+                <div id="deleteFaqDetails"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDelete">
+                    <i class="fas fa-trash me-2"></i>Delete FAQ
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="useful-links">
+                    <h5>Useful Links</h5>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home me-2"></i>Home</a></li>
+                        <li><a href="academics.html"><i class="fas fa-graduation-cap me-2"></i>Academic Programs</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-user-plus me-2"></i>Admissions</a></li>
+                        <li><a href="studentlife.html"><i class="fas fa-users me-2"></i>Student Life</a></li>
+                        <li><a href="news-event.html"><i class="fas fa-newspaper me-2"></i>News & Events</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope me-2"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact Information</h5>
+                <p class="footer-contact-info"><i class="fas fa-map-marker-alt me-3"></i> Corner of 58 & 127, Mandalay, Myanmar, 05051</p>
+                <p class="footer-contact-info"><i class="fas fa-phone me-3"></i><a href="tel:+9509786008294" class="phone">+95 09 786 008 294</a></p>
+                <p class="footer-contact-info"><i class="fas fa-envelope me-3"></i><a href="mailto:info@greatestguideline.edu.mm" class="phone">info@greatestguideline.edu.mm</a></p>
+                <h6 class="mt-3"><i class="fas fa-clock me-3"></i>Office Hours</h6>
+                <p class="mb-1 ms-5">Mon–Fri: 8:00 AM – 4:30 PM</p>
+                <p class="ms-5">Sat: 9:00 AM – 1:00 PM · Sun: Closed</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe to our newsletter for latest updates and news.</p>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address">
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                </form>
+                <div class="social-links">
+                    <h5>Follow Us</h5>
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 bg-white">
+
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2026 GGIS International School. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#" class="text-white me-3">Privacy Policy</a>
+                <a href="#" class="text-white">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Sample FAQ data
+    let faqs = [
+        {
+            id: 1,
+            question: "When is application deadline?",
+            answer: "We appreciate transient nature of international community and hence we accept applications all year round. The school year begins in early August and ends in early June.",
+            category: "admissions",
+            priority: "high",
+            status: "active",
+            order: 1,
+            tags: "admission, deadline, application",
+            created: "2024-01-15",
+            updated: "2024-01-20"
+        },
+        {
+            id: 2,
+            question: "What documents are required for admission?",
+            answer: "Required documents include: completed application form, previous school records, birth certificate, passport copy, medical records, and parent identification.",
+            category: "admissions",
+            priority: "medium",
+            status: "active",
+            order: 2,
+            tags: "admission, documents, requirements",
+            created: "2024-01-16",
+            updated: "2024-01-18"
+        },
+        {
+            id: 3,
+            question: "What curriculum does GGIS follow?",
+            answer: "GGIS offers a comprehensive international curriculum that combines best of educational practices worldwide. We offer programs from Early Years through Secondary School.",
+            category: "academic",
+            priority: "high",
+            status: "active",
+            order: 1,
+            tags: "curriculum, academic, programs",
+            created: "2024-01-17",
+            updated: "2024-01-19"
+        },
+        {
+            id: 4,
+            question: "Do you provide transportation services?",
+            answer: "Yes, we provide an optional bus service for our students. The pick-up and drop-off routes are planned in most efficient manner by our bus coordinator.",
+            category: "school-life",
+            priority: "medium",
+            status: "inactive",
+            order: 1,
+            tags: "transportation, bus, service",
+            created: "2024-01-18",
+            updated: "2024-01-18"
+        }
+    ];
+
+    let selectedFaqs = new Set();
+    let currentEditingId = null;
+    let currentDeletingId = null;
+
+    // Initialize the page
+    renderFaqTable();
+    updateStatistics();
+
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+
+    searchInput.addEventListener('input', function() {
+        filterAndRenderFaqs();
+    });
+
+    clearSearch.addEventListener('click', function() {
+        searchInput.value = '';
+        filterAndRenderFaqs();
+    });
+
+    // Filter functionality
+    const categoryFilter = document.getElementById('categoryFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const priorityFilter = document.getElementById('priorityFilter');
+    const sortBy = document.getElementById('sortBy');
+
+    categoryFilter.addEventListener('change', filterAndRenderFaqs);
+    statusFilter.addEventListener('change', filterAndRenderFaqs);
+    priorityFilter.addEventListener('change', filterAndRenderFaqs);
+    sortBy.addEventListener('change', filterAndRenderFaqs);
+
+    // Select all functionality
+    const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+    const selectAllBtn = document.getElementById('selectAll');
+
+    selectAllCheckbox.addEventListener('change', function() {
+        if (this.checked) {
+            document.querySelectorAll('.faq-checkbox').forEach(checkbox => {
+                checkbox.checked = true;
+                selectedFaqs.add(parseInt(checkbox.value));
+            });
+        } else {
+            document.querySelectorAll('.faq-checkbox').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            selectedFaqs.clear();
+        }
+        updateBulkActions();
+    });
+
+    selectAllBtn.addEventListener('click', function() {
+        selectAllCheckbox.checked = true;
+        selectAllCheckbox.dispatchEvent(new Event('change'));
+    });
+
+    // Clear selection
+    document.getElementById('clearSelection').addEventListener('click', function() {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.dispatchEvent(new Event('change'));
+    });
+
+    // Bulk actions
+    document.getElementById('bulkActivate').addEventListener('click', function() {
+        bulkUpdateStatus('active');
+    });
+
+    document.getElementById('bulkDeactivate').addEventListener('click', function() {
+        bulkUpdateStatus('inactive');
+    });
+
+    document.getElementById('bulkDelete').addEventListener('click', function() {
+        if (confirm(`Are you sure you want to delete ${selectedFaqs.size} FAQ(s)?`)) {
+            bulkDelete();
+        }
+    });
+
+    // Refresh list
+    document.getElementById('refreshList').addEventListener('click', function() {
+        location.reload();
+    });
+
+    function filterAndRenderFaqs() {
+        let filteredFaqs = [...faqs];
+
+        // Apply search filter
+        const searchTerm = searchInput.value.toLowerCase();
+        if (searchTerm) {
+            filteredFaqs = filteredFaqs.filter(faq => 
+                faq.question.toLowerCase().includes(searchTerm) || 
+                faq.answer.toLowerCase().includes(searchTerm)
+            );
+        }
+
+        // Apply category filter
+        const category = categoryFilter.value;
+        if (category) {
+            filteredFaqs = filteredFaqs.filter(faq => faq.category === category);
+        }
+
+        // Apply status filter
+        const status = statusFilter.value;
+        if (status) {
+            filteredFaqs = filteredFaqs.filter(faq => faq.status === status);
+        }
+
+        // Apply priority filter
+        const priority = priorityFilter.value;
+        if (priority) {
+            filteredFaqs = filteredFaqs.filter(faq => faq.priority === priority);
+        }
+
+        // Apply sorting
+        const sortOption = sortBy.value;
+        filteredFaqs.sort((a, b) => {
+            switch(sortOption) {
+                case 'order': return a.order - b.order;
+                case 'question': return a.question.localeCompare(b.question);
+                case 'category': return a.category.localeCompare(b.category);
+                case 'priority': return getPriorityValue(b.priority) - getPriorityValue(a.priority);
+                case 'created': return new Date(b.created) - new Date(a.created);
+                case 'updated': return new Date(b.updated) - new Date(a.updated);
+                default: return a.order - b.order;
+            }
+        });
+
+        renderFaqTable(filteredFaqs);
+    }
+
+    function getPriorityValue(priority) {
+        const values = { high: 3, medium: 2, low: 1 };
+        return values[priority] || 0;
+    }
+
+    function renderFaqTable(faqList = faqs) {
+        const tbody = document.getElementById('faqTableBody');
+        tbody.innerHTML = '';
+
+        faqList.forEach(faq => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>
+                    <input type="checkbox" class="form-check-input faq-checkbox" value="${faq.id}">
+                </td>
+                <td>
+                    <div class="fw-bold">${faq.question}</div>
+                    <small class="text-muted">${faq.answer.substring(0, 100)}${faq.answer.length > 100 ? '...' : ''}</small>
+                </td>
+                <td>
+                    <span class="category-badge bg-primary text-white">${getCategoryName(faq.category)}</span>
+                </td>
+                <td>
+                    <span class="priority-badge priority-${faq.priority}">${faq.priority.toUpperCase()}</span>
+                </td>
+                <td>
+                    <span class="category-badge ${faq.status === 'active' ? 'status-active' : 'status-inactive'}">
+                        ${faq.status.toUpperCase()}
+                    </span>
+                </td>
+                <td>${faq.order}</td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn btn-sm btn-outline-primary" onclick="editFaq(${faq.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteFaq(${faq.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        // Add event listeners to checkboxes
+        document.querySelectorAll('.faq-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const id = parseInt(this.value);
+                if (this.checked) {
+                    selectedFaqs.add(id);
+                } else {
+                    selectedFaqs.delete(id);
+                }
+                updateBulkActions();
+            });
+        });
+    }
+
+    function getCategoryName(category) {
+        const names = {
+            admissions: 'Admissions',
+            academic: 'Academic',
+            'school-life': 'School Life',
+            community: 'Community'
+        };
+        return names[category] || category;
+    }
+
+    function updateBulkActions() {
+        const bulkActions = document.getElementById('bulkActions');
+        const selectedCount = document.getElementById('selectedCount');
+        
+        if (selectedFaqs.size > 0) {
+            bulkActions.style.display = 'block';
+            selectedCount.textContent = selectedFaqs.size;
+        } else {
+            bulkActions.style.display = 'none';
+        }
+    }
+
+    function bulkUpdateStatus(status) {
+        selectedFaqs.forEach(id => {
+            const faq = faqs.find(f => f.id === id);
+            if (faq) {
+                faq.status = status;
+            }
+        });
+        renderFaqTable();
+        updateStatistics();
+        selectedFaqs.clear();
+        updateBulkActions();
+        showSuccessMessage(`Updated ${selectedFaqs.size} FAQ(s) to ${status}`);
+    }
+
+    function bulkDelete() {
+        selectedFaqs.forEach(id => {
+            faqs = faqs.filter(f => f.id !== id);
+        });
+        renderFaqTable();
+        updateStatistics();
+        selectedFaqs.clear();
+        updateBulkActions();
+        showSuccessMessage(`Deleted ${selectedFaqs.size} FAQ(s)`);
+    }
+
+    // Edit FAQ functionality
+    window.editFaq = function(id) {
+        const faq = faqs.find(f => f.id === id);
+        if (faq) {
+            currentEditingId = id;
+            
+            // Populate edit form
+            document.getElementById('editFaqId').value = faq.id;
+            document.getElementById('editCategory').value = faq.category;
+            document.getElementById('editPriority').value = faq.priority;
+            document.getElementById('editQuestion').value = faq.question;
+            document.getElementById('editAnswer').value = faq.answer;
+            document.getElementById('editOrder').value = faq.order;
+            document.getElementById('editTags').value = faq.tags;
+            document.getElementById('editActive').checked = faq.status === 'active';
+            
+            // Update character counts
+            updateEditCharacterCounts();
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('editFaqModal'));
+            modal.show();
+        }
+    };
+
+    // Delete FAQ functionality
+    window.deleteFaq = function(id) {
+        const faq = faqs.find(f => f.id === id);
+        if (faq) {
+            currentDeletingId = id;
+            
+            // Show delete confirmation
+            document.getElementById('deleteFaqDetails').innerHTML = `
+                <div class="faq-item">
+                    <div class="faq-item-header">
+                        <strong>Question:</strong> ${faq.question}
+                    </div>
+                    <div class="faq-item-content">
+                        <strong>Category:</strong> ${getCategoryName(faq.category)}<br>
+                        <strong>Priority:</strong> ${faq.priority.toUpperCase()}
+                    </div>
+                </div>
+            `;
+            
+            const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            modal.show();
+        }
+    };
+
+    // Save FAQ changes
+    document.getElementById('saveFaqChanges').addEventListener('click', function() {
+        const faq = faqs.find(f => f.id === currentEditingId);
+        if (faq) {
+            faq.category = document.getElementById('editCategory').value;
+            faq.priority = document.getElementById('editPriority').value;
+            faq.question = document.getElementById('editQuestion').value;
+            faq.answer = document.getElementById('editAnswer').value;
+            faq.order = parseInt(document.getElementById('editOrder').value);
+            faq.tags = document.getElementById('editTags').value;
+            faq.status = document.getElementById('editActive').checked ? 'active' : 'inactive';
+            faq.updated = new Date().toISOString().split('T')[0];
+            
+            renderFaqTable();
+            updateStatistics();
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('editFaqModal'));
+            modal.hide();
+            
+            showSuccessMessage('FAQ updated successfully!');
+        }
+    });
+
+    // Confirm delete
+    document.getElementById('confirmDelete').addEventListener('click', function() {
+        faqs = faqs.filter(f => f.id !== currentDeletingId);
+        renderFaqTable();
+        updateStatistics();
+        
+        const modal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
+        modal.hide();
+        
+        showSuccessMessage('FAQ deleted successfully!');
+    });
+
+    // Character counters for edit form
+    document.getElementById('editQuestion').addEventListener('input', updateEditCharacterCounts);
+    document.getElementById('editAnswer').addEventListener('input', updateEditCharacterCounts);
+
+    function updateEditCharacterCounts() {
+        const question = document.getElementById('editQuestion').value;
+        const answer = document.getElementById('editAnswer').value;
+        
+        document.getElementById('editQuestionCount').textContent = question.length;
+        document.getElementById('editAnswerCount').textContent = answer.length;
+        
+        if (question.length > 150) {
+            document.getElementById('editQuestion').value = question.substring(0, 150);
+        }
+        if (answer.length > 1000) {
+            document.getElementById('editAnswer').value = answer.substring(0, 1000);
+        }
+    }
+
+    function updateStatistics() {
+        const total = faqs.length;
+        const active = faqs.filter(f => f.status === 'active').length;
+        const inactive = faqs.filter(f => f.status === 'inactive').length;
+        const categories = [...new Set(faqs.map(f => f.category))].length;
+        
+        document.getElementById('totalFaqs').textContent = total;
+        document.getElementById('activeFaqs').textContent = active;
+        document.getElementById('inactiveFaqs').textContent = inactive;
+        document.getElementById('totalCategories').textContent = categories;
+    }
+
+    function showSuccessMessage(message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
+        alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        alertDiv.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        setTimeout(function() {
+            alertDiv.remove();
+        }, 5000);
+    }
+});
+</script>
+
+</body>
+</html>

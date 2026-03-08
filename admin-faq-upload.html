@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin FAQ Upload | GGIS International School</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/logo/small_logo_background.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .upload-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #f8f9fa;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin: 0.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .category-badge.selected {
+            background: var(--primary);
+            color: white;
+        }
+        .category-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .progress-container {
+            display: none;
+        }
+        .recent-faqs {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .recent-faq {
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #f8f9fa;
+            border-radius: 0 8px 8px 0;
+        }
+        .recent-faq.inactive {
+            border-left-color: #dc3545;
+            opacity: 0.7;
+        }
+        .recent-faq.active {
+            border-left-color: #28a745;
+        }
+        .character-count {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        .faq-preview {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid #dee2e6;
+        }
+        .faq-preview h5 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .status-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        .upload-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .upload-options .btn {
+            flex: 1;
+        }
+        .single-upload, .multiple-upload {
+            display: none;
+        }
+        .category-select {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .custom-category {
+            display: none;
+        }
+        .priority-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .priority-high {
+            background: #dc3545;
+            color: white;
+        }
+        .priority-medium {
+            background: #ffc107;
+            color: #212529;
+        }
+        .priority-low {
+            background: #28a745;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Top Bar -->
+<div class="top-bar py-2 text-white">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white text-decoration-none" href="index.html">
+                <img src="assets/img/logo/logo_no_background.png" alt="GGIS Logo" class="top-bar-logo me-3" loading="lazy">
+                International School
+            </a>
+        </div>
+        <div>
+            <!-- Contact Info -->   
+            <i class="fas fa-phone"></i> <a class="top-bar-contact-info" href="tel:+9509786008294">+95 09 786 008 294</a> <i class="fas fa-envelope ms-5"></i> <a class="top-bar-contact-info" href="mailto:info@greatestguideline.edu.mm">info@greatestguideline.edu.mm</a>
+            <span class="social-icons">                
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a>                
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">Instagram</span></a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" class="text-white fs-5" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">YouTube</span></a>
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Header -->
+<div class="admin-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-question-circle me-3"></i>Admin FAQ Upload
+                </h1>
+                <p class="lead mb-0">Manage frequently asked questions and answers</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="admin-dashboard.html" class="btn btn-light me-2">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="faq.html" class="btn btn-outline-light">
+                    <i class="fas fa-eye me-2"></i>View FAQ Page
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <!-- Upload Form Section -->
+                <div class="upload-section">
+                    <h2 class="h3 mb-4">
+                        <i class="fas fa-plus-circle me-2 text-primary"></i>Add FAQ Item
+                    </h2>
+                    
+                    <form id="faqUploadForm">
+                        <!-- Upload Type Selection -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Upload Type</label>
+                            <div class="upload-options">
+                                <button type="button" class="btn btn-outline-primary" id="singleUploadBtn">
+                                    <i class="fas fa-plus me-2"></i>Single FAQ
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" id="multipleUploadBtn">
+                                    <i class="fas fa-list me-2"></i>Multiple FAQs
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Single FAQ Upload -->
+                        <div class="single-upload" id="singleUploadSection">
+                            <!-- Category Selection -->
+                            <div class="category-select">
+                                <h5 class="mb-3">FAQ Category</h5>
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="mb-3">
+                                            <label for="faqCategory" class="form-label fw-bold">Select Category</label>
+                                            <select class="form-select" id="faqCategory" name="category" required>
+                                                <option value="">Choose a category</option>
+                                                <option value="admissions">Admissions & Enrollment</option>
+                                                <option value="academic">Academic Programs</option>
+                                                <option value="school-life">School Life & Services</option>
+                                                <option value="community">Community & Parent Involvement</option>
+                                                <option value="custom">+ Create New Category</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label for="faqPriority" class="form-label fw-bold">Priority</label>
+                                            <select class="form-select" id="faqPriority" name="priority">
+                                                <option value="low">Low</option>
+                                                <option value="medium" selected>Medium</option>
+                                                <option value="high">High</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Custom Category Input -->
+                                <div class="custom-category" id="customCategorySection">
+                                    <div class="mb-3">
+                                        <label for="customCategory" class="form-label fw-bold">New Category Name</label>
+                                        <input type="text" class="form-control" id="customCategory" name="customCategory" placeholder="Enter new category name">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FAQ Content -->
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="mb-3">
+                                        <label for="faqQuestion" class="form-label fw-bold">Question</label>
+                                        <input type="text" class="form-control" id="faqQuestion" name="question" placeholder="Enter the FAQ question" required>
+                                        <div class="character-count">
+                                            <span id="questionCharCount">0</span> / 150 characters
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="faqAnswer" class="form-label fw-bold">Answer</label>
+                                <textarea class="form-control" id="faqAnswer" name="answer" rows="5" placeholder="Enter the detailed answer" required></textarea>
+                                <div class="character-count">
+                                    <span id="answerCharCount">0</span> / 1000 characters
+                                </div>
+                            </div>
+
+                            <!-- Additional Options -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="faqOrder" class="form-label fw-bold">Display Order</label>
+                                        <input type="number" class="form-control" id="faqOrder" name="order" min="1" placeholder="1" value="1">
+                                        <small class="text-muted">Lower numbers appear first</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="faqTags" class="form-label fw-bold">Tags</label>
+                                        <input type="text" class="form-control" id="faqTags" name="tags" placeholder="admission, enrollment, application">
+                                        <small class="text-muted">Separate tags with commas</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="status-toggle">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="faqActive" name="active" checked>
+                                        <label class="form-check-label" for="faqActive">
+                                            <strong>Active FAQ</strong>
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">Uncheck to hide this FAQ from public view</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Multiple FAQs Upload -->
+                        <div class="multiple-upload" id="multipleUploadSection">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Upload Multiple FAQs</label>
+                                <div class="file-upload-area" id="multipleFaqUpload">
+                                    <i class="fas fa-file-csv fa-3x text-primary mb-3"></i>
+                                    <h5>Drag & Drop CSV File</h5>
+                                    <p class="text-muted">or click to browse</p>
+                                    <small class="text-muted">CSV format: Category, Question, Answer, Priority, Order, Tags, Active</small>
+                                    <input type="file" id="multipleFaqFile" name="multipleFaqs" accept=".csv" style="display: none;">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="defaultCategory" class="form-label fw-bold">Default Category for All FAQs</label>
+                                <select class="form-select" id="defaultCategory" name="defaultCategory">
+                                    <option value="admissions">Admissions & Enrollment</option>
+                                    <option value="academic">Academic Programs</option>
+                                    <option value="school-life">School Life & Services</option>
+                                    <option value="community">Community & Parent Involvement</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Preview -->
+                        <div class="faq-preview" id="faqPreview" style="display: none;">
+                            <h5><i class="fas fa-eye me-2"></i>FAQ Preview</h5>
+                            <div class="accordion" id="previewAccordion">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#previewCollapse">
+                                            <span id="previewQuestion">Question will appear here...</span>
+                                        </button>
+                                    </h2>
+                                    <div id="previewCollapse" class="accordion-collapse collapse show" data-bs-parent="#previewAccordion">
+                                        <div class="accordion-body" id="previewAnswer">
+                                            Answer will appear here...
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="progress-container" id="progressContainer">
+                            <div class="progress">
+                                <div class="progress-bar" id="progressBar" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <p class="text-center mt-2 mb-0" id="progressText">Uploading...</p>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <button type="button" class="btn btn-outline-secondary" id="clearBtn">
+                                    <i class="fas fa-times me-2"></i>Clear Form
+                                </button>
+                                <button type="button" class="btn btn-outline-info" id="previewBtn">
+                                    <i class="fas fa-eye me-2"></i>Preview
+                                </button>
+                            </div>
+                            <div>
+                                <a href="faq.html" class="btn btn-outline-primary me-2">
+                                    <i class="fas fa-question-circle me-2"></i>View FAQ Page
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>Save FAQ
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Recent FAQs Section -->
+                <div class="upload-section">
+                    <h3 class="h3 mb-4">
+                        <i class="fas fa-history me-2 text-primary"></i>Recent FAQs
+                    </h3>
+                    <div class="recent-faqs" id="recentFaqs">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-inbox fa-3x mb-3"></i>
+                            <p>No recent FAQs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="useful-links">
+                    <h5>Useful Links</h5>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home me-2"></i>Home</a></li>
+                        <li><a href="academics.html"><i class="fas fa-graduation-cap me-2"></i>Academic Programs</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-user-plus me-2"></i>Admissions</a></li>
+                        <li><a href="studentlife.html"><i class="fas fa-users me-2"></i>Student Life</a></li>
+                        <li><a href="news-event.html"><i class="fas fa-newspaper me-2"></i>News & Events</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope me-2"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact Information</h5>
+                <p class="footer-contact-info"><i class="fas fa-map-marker-alt me-3"></i> Corner of 58 & 127, Mandalay, Myanmar, 05051</p>
+                <p class="footer-contact-info"><i class="fas fa-phone me-3"></i><a href="tel:+9509786008294" class="phone">+95 09 786 008 294</a></p>
+                <p class="footer-contact-info"><i class="fas fa-envelope me-3"></i><a href="mailto:info@greatestguideline.edu.mm" class="phone">info@greatestguideline.edu.mm</a></p>
+                <h6 class="mt-3"><i class="fas fa-clock me-3"></i>Office Hours</h6>
+                <p class="mb-1 ms-5">Mon–Fri: 8:00 AM – 4:30 PM</p>
+                <p class="ms-5">Sat: 9:00 AM – 1:00 PM · Sun: Closed</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe to our newsletter for latest updates and news.</p>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address">
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                </form>
+                <div class="social-links">
+                    <h5>Follow Us</h5>
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 bg-white">
+
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2026 GGIS International School. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#" class="text-white me-3">Privacy Policy</a>
+                <a href="#" class="text-white">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Upload type selection
+    const singleUploadBtn = document.getElementById('singleUploadBtn');
+    const multipleUploadBtn = document.getElementById('multipleUploadBtn');
+    const singleUploadSection = document.getElementById('singleUploadSection');
+    const multipleUploadSection = document.getElementById('multipleUploadSection');
+    
+    let currentUploadType = 'single';
+
+    // Single upload button
+    singleUploadBtn.addEventListener('click', function() {
+        setUploadType('single');
+    });
+
+    // Multiple upload button
+    multipleUploadBtn.addEventListener('click', function() {
+        setUploadType('multiple');
+    });
+
+    function setUploadType(type) {
+        currentUploadType = type;
+        
+        // Reset button states
+        singleUploadBtn.classList.remove('btn-primary');
+        singleUploadBtn.classList.add('btn-outline-primary');
+        multipleUploadBtn.classList.remove('btn-primary');
+        multipleUploadBtn.classList.add('btn-outline-primary');
+        
+        // Hide all sections
+        singleUploadSection.style.display = 'none';
+        multipleUploadSection.style.display = 'none';
+        
+        // Show relevant section and activate button
+        if (type === 'single') {
+            singleUploadSection.style.display = 'block';
+            singleUploadBtn.classList.remove('btn-outline-primary');
+            singleUploadBtn.classList.add('btn-primary');
+        } else if (type === 'multiple') {
+            multipleUploadSection.style.display = 'block';
+            multipleUploadBtn.classList.remove('btn-outline-primary');
+            multipleUploadBtn.classList.add('btn-primary');
+        }
+    }
+
+    // Initialize with single upload
+    setUploadType('single');
+
+    // Category selection
+    const faqCategory = document.getElementById('faqCategory');
+    const customCategorySection = document.getElementById('customCategorySection');
+    const customCategory = document.getElementById('customCategory');
+
+    faqCategory.addEventListener('change', function() {
+        if (this.value === 'custom') {
+            customCategorySection.style.display = 'block';
+            customCategory.required = true;
+        } else {
+            customCategorySection.style.display = 'none';
+            customCategory.required = false;
+            customCategory.value = '';
+        }
+    });
+
+    // Character counters
+    const faqQuestion = document.getElementById('faqQuestion');
+    const questionCharCount = document.getElementById('questionCharCount');
+    const faqAnswer = document.getElementById('faqAnswer');
+    const answerCharCount = document.getElementById('answerCharCount');
+    
+    faqQuestion.addEventListener('input', function() {
+        const count = this.value.length;
+        questionCharCount.textContent = count;
+        if (count > 150) {
+            this.value = this.value.substring(0, 150);
+            questionCharCount.textContent = 150;
+        }
+    });
+
+    faqAnswer.addEventListener('input', function() {
+        const count = this.value.length;
+        answerCharCount.textContent = count;
+        if (count > 1000) {
+            this.value = this.value.substring(0, 1000);
+            answerCharCount.textContent = 1000;
+        }
+    });
+
+    // Multiple FAQs CSV upload
+    const multipleFaqUpload = document.getElementById('multipleFaqUpload');
+    const multipleFaqFile = document.getElementById('multipleFaqFile');
+
+    multipleFaqUpload.addEventListener('click', function() {
+        multipleFaqFile.click();
+    });
+
+    multipleFaqUpload.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.classList.add('dragover');
+    });
+
+    multipleFaqUpload.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+    });
+
+    multipleFaqUpload.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type === 'text/csv') {
+            multipleFaqFile.files = e.dataTransfer.files;
+        }
+    });
+
+    // Preview functionality
+    const previewBtn = document.getElementById('previewBtn');
+    const faqPreview = document.getElementById('faqPreview');
+    let previewVisible = false;
+
+    previewBtn.addEventListener('click', function() {
+        if (!previewVisible) {
+            updateFaqPreview();
+            faqPreview.style.display = 'block';
+            previewBtn.innerHTML = '<i class="fas fa-eye-slash me-2"></i>Hide Preview';
+            previewVisible = true;
+        } else {
+            faqPreview.style.display = 'none';
+            previewBtn.innerHTML = '<i class="fas fa-eye me-2"></i>Preview';
+            previewVisible = false;
+        }
+    });
+
+    function updateFaqPreview() {
+        const question = document.getElementById('faqQuestion').value || 'Question will appear here...';
+        const answer = document.getElementById('faqAnswer').value || 'Answer will appear here...';
+        
+        document.getElementById('previewQuestion').textContent = question;
+        document.getElementById('previewAnswer').textContent = answer;
+    }
+
+    // Clear form
+    document.getElementById('clearBtn').addEventListener('click', function() {
+        document.getElementById('faqUploadForm').reset();
+        questionCharCount.textContent = '0';
+        answerCharCount.textContent = '0';
+        faqPreview.style.display = 'none';
+        previewBtn.innerHTML = '<i class="fas fa-eye me-2"></i>Preview';
+        previewVisible = false;
+        customCategorySection.style.display = 'none';
+        setUploadType('single');
+    });
+
+    // Form submission
+    const faqForm = document.getElementById('faqUploadForm');
+    faqForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let isValid = true;
+        let errorMessage = '';
+
+        if (currentUploadType === 'single') {
+            if (!document.getElementById('faqQuestion').value) {
+                isValid = false;
+                errorMessage = 'Please enter a question.';
+            } else if (!document.getElementById('faqAnswer').value) {
+                isValid = false;
+                errorMessage = 'Please enter an answer.';
+            } else if (!document.getElementById('faqCategory').value) {
+                isValid = false;
+                errorMessage = 'Please select a category.';
+            } else if (document.getElementById('faqCategory').value === 'custom' && !document.getElementById('customCategory').value) {
+                isValid = false;
+                errorMessage = 'Please enter a custom category name.';
+            }
+        } else if (currentUploadType === 'multiple') {
+            if (!multipleFaqFile.files[0]) {
+                isValid = false;
+                errorMessage = 'Please select a CSV file with FAQs.';
+            }
+        }
+
+        if (!isValid) {
+            alert(errorMessage);
+            return;
+        }
+
+        // Show progress
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        
+        progressContainer.style.display = 'block';
+        let progress = 0;
+        
+        // Simulate upload progress
+        const interval = setInterval(function() {
+            progress += Math.random() * 10;
+            if (progress > 100) progress = 100;
+            
+            progressBar.style.width = progress + '%';
+            progressText.textContent = `Uploading... ${Math.round(progress)}%`;
+            
+            if (progress >= 100) {
+                clearInterval(interval);
+                progressText.textContent = 'Upload completed successfully!';
+                
+                // Add to recent FAQs
+                addToRecentFaqs();
+                
+                // Reset after delay
+                setTimeout(function() {
+                    document.getElementById('clearBtn').click();
+                    progressContainer.style.display = 'none';
+                    progressBar.style.width = '0%';
+                    progressText.textContent = 'Uploading...';
+                    
+                    // Show success message
+                    showSuccessMessage('FAQ uploaded successfully!');
+                }, 1000);
+            }
+        }, 200);
+    });
+
+    // Add to recent FAQs
+    function addToRecentFaqs() {
+        const recentFaqs = document.getElementById('recentFaqs');
+        
+        // Remove empty state if exists
+        const emptyState = recentFaqs.querySelector('.text-center');
+        if (emptyState) {
+            emptyState.remove();
+        }
+        
+        const faqDiv = document.createElement('div');
+        faqDiv.className = 'recent-faq active';
+        
+        const question = document.getElementById('faqQuestion').value;
+        const answer = document.getElementById('faqAnswer').value;
+        const category = document.getElementById('faqCategory').value === 'custom' 
+            ? document.getElementById('customCategory').value 
+            : document.getElementById('faqCategory').value;
+        const priority = document.getElementById('faqPriority').value;
+        const isActive = document.getElementById('faqActive').checked;
+        
+        faqDiv.innerHTML = `
+            <div class="d-flex justify-content-between align-items-start">
+                <div class="flex-grow-1">
+                    <h6 class="mb-1">
+                        <i class="fas fa-question-circle me-2"></i>${question}
+                    </h6>
+                    <p class="mb-2 text-muted">${answer.substring(0, 100)}${answer.length > 100 ? '...' : ''}</p>
+                    <div class="mb-2">
+                        <span class="badge bg-primary">${category}</span>
+                        <span class="priority-badge priority-${priority}">${priority}</span>
+                        ${isActive ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-warning">Inactive</span>'}
+                    </div>
+                    <small class="text-muted">
+                        Added: ${new Date().toLocaleString()}
+                    </small>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary" onclick="editFaq(this)">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="this.closest('.recent-faq').remove()">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        recentFaqs.insertBefore(faqDiv, recentFaqs.firstChild);
+        
+        // Keep only last 10 FAQs
+        const faqs = recentFaqs.querySelectorAll('.recent-faq');
+        if (faqs.length > 10) {
+            faqs[faqs.length - 1].remove();
+        }
+    }
+
+    // Edit FAQ (placeholder function)
+    window.editFaq = function(button) {
+        alert('Edit functionality would be implemented here. This would load FAQ data back into the form.');
+    };
+
+    // Show success message
+    function showSuccessMessage(message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success alert-dismissible fade show';
+        alertDiv.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        const firstSection = document.querySelector('.upload-section');
+        firstSection.insertBefore(alertDiv, firstSection.firstChild);
+        
+        // Remove alert after 5 seconds
+        setTimeout(function() {
+            alertDiv.remove();
+        }, 5000);
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Hero Management | GGIS International School</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/logo/small_logo_background.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .manage-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .hero-item {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .hero-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .hero-item-header {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .hero-item-content {
+            padding: 1rem;
+        }
+        .hero-preview {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .status-active {
+            background: #28a745;
+            color: white;
+        }
+        .status-inactive {
+            background: #6c757d;
+            color: white;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .search-filter {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .edit-modal .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .bulk-actions {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .carousel-preview {
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            height: 400px;
+            position: relative;
+        }
+        .carousel-preview .carousel-inner {
+            height: 100%;
+        }
+        .carousel-preview .carousel-item {
+            height: 100%;
+        }
+        .carousel-preview .carousel-item img {
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-preview .carousel-control-prev,
+        .carousel-preview .carousel-control-next {
+            width: 50px;
+            background: rgba(0,0,0,0.5);
+        }
+        .carousel-preview .carousel-control-prev:hover,
+        .carousel-preview .carousel-control-next:hover {
+            background: rgba(0,0,0,0.8);
+        }
+        .stats-card {
+            border-left: 4px solid var(--primary);
+            background: #f8f9fa;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+        .drag-handle {
+            cursor: move;
+            color: #6c757d;
+        }
+        .drag-handle:hover {
+            color: var(--primary);
+        }
+        .sortable-ghost {
+            opacity: 0.4;
+            background: #f8f9fa;
+        }
+        .image-upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .image-upload-area:hover {
+            border-color: var(--primary);
+            background: #f8f9fa;
+        }
+        .image-upload-area.dragover {
+            border-color: var(--primary);
+            background: #e3f2fd;
+        }
+        .settings-panel {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Top Bar -->
+<div class="top-bar py-2 text-white">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white text-decoration-none" href="index.html">
+                <img src="assets/img/logo/logo_no_background.png" alt="GGIS Logo" class="top-bar-logo me-3" loading="lazy">
+                International School
+            </a>
+        </div>
+        <div>
+            <!-- Contact Info -->   
+            <i class="fas fa-phone"></i> <a class="top-bar-contact-info" href="tel:+9509786008294">+95 09 786 008 294</a> <i class="fas fa-envelope ms-5"></i> <a class="top-bar-contact-info" href="mailto:info@greatestguideline.edu.mm">info@greatestguideline.edu.mm</a>
+            <span class="social-icons">                
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a>                
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">Instagram</span></a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" class="text-white fs-5" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">YouTube</span></a>
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Header -->
+<div class="admin-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-images me-3"></i>Admin Hero Management
+                </h1>
+                <p class="lead mb-0">Edit, delete, and manage all hero carousel images</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="admin-dashboard.html" class="btn btn-light me-2">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="admin-hero-upload.html" class="btn btn-outline-light">
+                    <i class="fas fa-plus me-2"></i>Add Hero Image
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <!-- Statistics Overview -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-images text-primary"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="totalHeroes">3</h3>
+                                    <small class="text-muted">Total Images</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="activeHeroes">3</h3>
+                                    <small class="text-muted">Active</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-clock text-warning"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="intervalValue">3s</h3>
+                                    <small class="text-muted">Slide Interval</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-exchange-alt text-info"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="transitionEffect">Fade</h3>
+                                    <small class="text-muted">Transition</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Settings Panel -->
+                <div class="settings-panel">
+                    <h5 class="mb-3">
+                        <i class="fas fa-cog me-2"></i>Carousel Settings
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="carouselInterval" class="form-label fw-bold">Slide Interval (seconds)</label>
+                                <input type="range" class="form-range" id="carouselInterval" min="2" max="10" value="3" step="1">
+                                <div class="d-flex justify-content-between">
+                                    <small>2s</small>
+                                    <span id="intervalDisplay" class="badge bg-primary">3s</span>
+                                    <small>10s</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="transitionEffect" class="form-label fw-bold">Transition Effect</label>
+                                <select class="form-select" id="transitionEffectSelect">
+                                    <option value="fade">Fade</option>
+                                    <option value="slide">Slide</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="autoPlay" class="form-label fw-bold">Auto Play</label>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="autoPlay" checked>
+                                    <label class="form-check-label" for="autoPlay">
+                                        Enable automatic sliding
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <button class="btn btn-primary" id="saveCarouselSettings">
+                            <i class="fas fa-save me-2"></i>Save Settings
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Carousel Preview -->
+                <div class="manage-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="h3 mb-0">
+                            <i class="fas fa-play-circle me-2 text-primary"></i>Live Carousel Preview
+                        </h3>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-2" id="pauseCarousel">
+                                <i class="fas fa-pause me-1"></i>Pause
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="refreshPreview">
+                                <i class="fas fa-sync-alt me-1"></i>Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="carousel-preview" id="carouselPreview">
+                        <div id="heroCarouselPreview" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+                            <div class="carousel-inner" id="carouselInnerPreview">
+                                <!-- Carousel items will be populated here -->
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarouselPreview" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#heroCarouselPreview" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="search-filter">
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <label for="searchInput" class="form-label fw-bold">Search Images</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="searchInput" placeholder="Search by title or alt text...">
+                                <button class="btn btn-outline-secondary" type="button" id="clearSearch">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="statusFilter" class="form-label fw-bold">Status</label>
+                            <select class="form-select" id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="sortBy" class="form-label fw-bold">Sort By</label>
+                            <select class="form-select" id="sortBy">
+                                <option value="order">Display Order</option>
+                                <option value="title">Title (A-Z)</option>
+                                <option value="created">Created Date</option>
+                                <option value="updated">Last Updated</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="viewMode" class="form-label fw-bold">View Mode</label>
+                            <select class="form-select" id="viewMode">
+                                <option value="list">List View</option>
+                                <option value="grid">Grid View</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="bulk-actions" id="bulkActions" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="me-3"><strong>Selected: <span id="selectedCount">0</span> items</strong></span>
+                            <button class="btn btn-success btn-sm me-2" id="bulkActivate">
+                                <i class="fas fa-check me-1"></i>Activate
+                            </button>
+                            <button class="btn btn-warning btn-sm me-2" id="bulkDeactivate">
+                                <i class="fas fa-pause me-1"></i>Deactivate
+                            </button>
+                            <button class="btn btn-danger btn-sm" id="bulkDelete">
+                                <i class="fas fa-trash me-1"></i>Delete Selected
+                            </button>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm" id="clearSelection">
+                            <i class="fas fa-times me-1"></i>Clear Selection
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Images List Section -->
+                <div class="manage-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="h3 mb-0">
+                            <i class="fas fa-list me-2 text-primary"></i>Hero Images List
+                        </h3>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-2" id="selectAll">
+                                <i class="fas fa-check-square me-1"></i>Select All
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="refreshList">
+                                <i class="fas fa-sync-alt me-1"></i>Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="heroImagesList">
+                        <!-- Hero images will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Edit Hero Modal -->
+<div class="modal fade" id="editHeroModal" tabindex="-1" aria-labelledby="editHeroModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editHeroModalLabel">
+                    <i class="fas fa-edit me-2"></i>Edit Hero Image
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body edit-modal">
+                <form id="editHeroForm">
+                    <input type="hidden" id="editHeroId">
+                    
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label for="editTitle" class="form-label fw-bold">Image Title</label>
+                                <input type="text" class="form-control" id="editTitle" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="editOrder" class="form-label fw-bold">Display Order</label>
+                                <input type="number" class="form-control" id="editOrder" min="1" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editAlt" class="form-label fw-bold">Alt Text</label>
+                        <input type="text" class="form-control" id="editAlt" placeholder="Accessibility description">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Current Image</label>
+                        <div class="text-center mb-3">
+                            <img id="currentImagePreview" class="img-fluid rounded" style="max-height: 200px;">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Replace Image (Optional)</label>
+                        <div class="image-upload-area" id="replaceImageArea">
+                            <i class="fas fa-image fa-2x text-muted mb-2"></i>
+                            <p class="mb-0">Click to upload new image or drag & drop</p>
+                            <small class="text-muted">Recommended: 1920x800px (landscape)</small>
+                            <input type="file" id="replaceImageFile" accept="image/*" style="display: none;">
+                        </div>
+                        <div id="newImagePreview" class="mt-3"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="editActive">
+                            <label class="form-check-label" for="editActive">
+                                <strong>Active Image</strong>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveHeroChanges">
+                    <i class="fas fa-save me-2"></i>Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">
+                    <i class="fas fa-trash me-2 text-danger"></i>Confirm Delete
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this hero image?</p>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Warning:</strong> This action cannot be undone.
+                </div>
+                <div id="deleteHeroDetails"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDelete">
+                    <i class="fas fa-trash me-2"></i>Delete Image
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="useful-links">
+                    <h5>Useful Links</h5>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home me-2"></i>Home</a></li>
+                        <li><a href="academics.html"><i class="fas fa-graduation-cap me-2"></i>Academic Programs</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-user-plus me-2"></i>Admissions</a></li>
+                        <li><a href="studentlife.html"><i class="fas fa-users me-2"></i>Student Life</a></li>
+                        <li><a href="news-event.html"><i class="fas fa-newspaper me-2"></i>News & Events</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope me-2"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact Information</h5>
+                <p class="footer-contact-info"><i class="fas fa-map-marker-alt me-3"></i> Corner of 58 & 127, Mandalay, Myanmar, 05051</p>
+                <p class="footer-contact-info"><i class="fas fa-phone me-3"></i><a href="tel:+9509786008294" class="phone">+95 09 786 008 294</a></p>
+                <p class="footer-contact-info"><i class="fas fa-envelope me-3"></i><a href="mailto:info@greatestguideline.edu.mm" class="phone">info@greatestguideline.edu.mm</a></p>
+                <h6 class="mt-3"><i class="fas fa-clock me-3"></i>Office Hours</h6>
+                <p class="mb-1 ms-5">Mon–Fri: 8:00 AM – 4:30 PM</p>
+                <p class="ms-5">Sat: 9:00 AM – 1:00 PM · Sun: Closed</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe to our newsletter for latest updates and news.</p>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address">
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                </form>
+                <div class="social-links">
+                    <h5>Follow Us</h5>
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 bg-white">
+
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2026 GGIS International School. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#" class="text-white me-3">Privacy Policy</a>
+                <a href="#" class="text-white">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Sample hero images data
+    let heroImages = [
+        {
+            id: 1,
+            title: "Modern School Building",
+            alt: "Modern School Building",
+            src: "./assets/img/student_life/image_06.jpg",
+            status: "active",
+            order: 1,
+            created: "2024-01-15",
+            updated: "2024-01-20"
+        },
+        {
+            id: 2,
+            title: "Students Learning",
+            alt: "Students Learning",
+            src: "./assets/img/student_life/image_03.jpg",
+            status: "active",
+            order: 2,
+            created: "2024-01-16",
+            updated: "2024-01-18"
+        },
+        {
+            id: 3,
+            title: "Academic Excellence",
+            alt: "Academic Excellence",
+            src: "./assets/img/academic_program/image_02.jpg",
+            status: "active",
+            order: 3,
+            created: "2024-01-17",
+            updated: "2024-01-19"
+        }
+    ];
+
+    let selectedHeroes = new Set();
+    let currentEditingId = null;
+    let currentDeletingId = null;
+    let carouselInstance = null;
+    let carouselPaused = false;
+
+    // Initialize the page
+    renderHeroImages();
+    updateStatistics();
+    initializeCarousel();
+    initializeCarouselSettings();
+
+    // Carousel settings
+    function initializeCarouselSettings() {
+        const intervalSlider = document.getElementById('carouselInterval');
+        const intervalDisplay = document.getElementById('intervalDisplay');
+        const transitionSelect = document.getElementById('transitionEffectSelect');
+        const autoPlay = document.getElementById('autoPlay');
+
+        intervalSlider.addEventListener('input', function() {
+            intervalDisplay.textContent = this.value + 's';
+            updateCarouselSettings();
+        });
+
+        transitionSelect.addEventListener('change', updateCarouselSettings);
+        autoPlay.addEventListener('change', updateCarouselSettings);
+
+        document.getElementById('saveCarouselSettings').addEventListener('click', function() {
+            updateCarouselSettings();
+            showSuccessMessage('Carousel settings saved successfully!');
+        });
+    }
+
+    function updateCarouselSettings() {
+        const interval = document.getElementById('carouselInterval').value * 1000;
+        const transition = document.getElementById('transitionEffectSelect').value;
+        const autoPlay = document.getElementById('autoPlay').checked;
+
+        const carousel = document.getElementById('heroCarouselPreview');
+        carousel.setAttribute('data-bs-interval', autoPlay ? interval : 'false');
+        carousel.className = `carousel slide carousel-${transition}`;
+
+        // Update statistics display
+        document.getElementById('intervalValue').textContent = document.getElementById('carouselInterval').value + 's';
+        document.getElementById('transitionEffect').textContent = transition.charAt(0).toUpperCase() + transition.slice(1);
+
+        // Restart carousel if it exists
+        if (carouselInstance) {
+            carouselInstance.dispose();
+            carouselInstance = new bootstrap.Carousel(carousel);
+        }
+    }
+
+    // Initialize carousel
+    function initializeCarousel() {
+        const carouselElement = document.getElementById('heroCarouselPreview');
+        carouselInstance = new bootstrap.Carousel(carouselElement);
+        
+        // Pause/Resume functionality
+        document.getElementById('pauseCarousel').addEventListener('click', function() {
+            if (carouselPaused) {
+                carouselInstance.cycle();
+                this.innerHTML = '<i class="fas fa-pause me-1"></i>Pause';
+                carouselPaused = false;
+            } else {
+                carouselInstance.pause();
+                this.innerHTML = '<i class="fas fa-play me-1"></i>Play';
+                carouselPaused = true;
+            }
+        });
+
+        // Refresh preview
+        document.getElementById('refreshPreview').addEventListener('click', function() {
+            updateCarouselPreview();
+        });
+    }
+
+    // Update carousel preview
+    function updateCarouselPreview() {
+        const carouselInner = document.getElementById('carouselInnerPreview');
+        carouselInner.innerHTML = '';
+
+        const activeImages = heroImages.filter(img => img.status === 'active');
+        
+        if (activeImages.length === 0) {
+            carouselInner.innerHTML = `
+                <div class="carousel-item active">
+                    <div class="d-flex align-items-center justify-content-center h-100 text-white">
+                        <div class="text-center">
+                            <i class="fas fa-images fa-3x mb-3"></i>
+                            <h4>No Active Images</h4>
+                            <p>Activate hero images to see them in the carousel</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        activeImages.forEach((image, index) => {
+            const carouselItem = document.createElement('div');
+            carouselItem.className = `carousel-item ${index === 0 ? 'active' : ''}`;
+            carouselItem.innerHTML = `
+                <img src="${image.src}" class="d-block w-100" alt="${image.alt}">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>${image.title}</h5>
+                </div>
+            `;
+            carouselInner.appendChild(carouselItem);
+        });
+    }
+
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+
+    searchInput.addEventListener('input', function() {
+        filterAndRenderHeroes();
+    });
+
+    clearSearch.addEventListener('click', function() {
+        searchInput.value = '';
+        filterAndRenderHeroes();
+    });
+
+    // Filter functionality
+    const statusFilter = document.getElementById('statusFilter');
+    const sortBy = document.getElementById('sortBy');
+    const viewMode = document.getElementById('viewMode');
+
+    statusFilter.addEventListener('change', filterAndRenderHeroes);
+    sortBy.addEventListener('change', filterAndRenderHeroes);
+    viewMode.addEventListener('change', renderHeroImages);
+
+    // Select all functionality
+    const selectAllBtn = document.getElementById('selectAll');
+
+    selectAllBtn.addEventListener('click', function() {
+        document.querySelectorAll('.hero-checkbox').forEach(checkbox => {
+            checkbox.checked = true;
+            selectedHeroes.add(parseInt(checkbox.value));
+        });
+        updateBulkActions();
+    });
+
+    // Clear selection
+    document.getElementById('clearSelection').addEventListener('click', function() {
+        document.querySelectorAll('.hero-checkbox').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        selectedHeroes.clear();
+        updateBulkActions();
+    });
+
+    // Bulk actions
+    document.getElementById('bulkActivate').addEventListener('click', function() {
+        bulkUpdateStatus('active');
+    });
+
+    document.getElementById('bulkDeactivate').addEventListener('click', function() {
+        bulkUpdateStatus('inactive');
+    });
+
+    document.getElementById('bulkDelete').addEventListener('click', function() {
+        if (confirm(`Are you sure you want to delete ${selectedHeroes.size} hero image(s)?`)) {
+            bulkDelete();
+        }
+    });
+
+    // Refresh list
+    document.getElementById('refreshList').addEventListener('click', function() {
+        location.reload();
+    });
+
+    function filterAndRenderHeroes() {
+        let filteredImages = [...heroImages];
+
+        // Apply search filter
+        const searchTerm = searchInput.value.toLowerCase();
+        if (searchTerm) {
+            filteredImages = filteredImages.filter(img => 
+                img.title.toLowerCase().includes(searchTerm) || 
+                img.alt.toLowerCase().includes(searchTerm)
+            );
+        }
+
+        // Apply status filter
+        const status = statusFilter.value;
+        if (status) {
+            filteredImages = filteredImages.filter(img => img.status === status);
+        }
+
+        // Apply sorting
+        const sortOption = sortBy.value;
+        filteredImages.sort((a, b) => {
+            switch(sortOption) {
+                case 'order': return a.order - b.order;
+                case 'title': return a.title.localeCompare(b.title);
+                case 'created': return new Date(b.created) - new Date(a.created);
+                case 'updated': return new Date(b.updated) - new Date(a.updated);
+                default: return a.order - b.order;
+            }
+        });
+
+        renderHeroImages(filteredImages);
+    }
+
+    function renderHeroImages(imageList = heroImages) {
+        const container = document.getElementById('heroImagesList');
+        const view = viewMode.value;
+        
+        if (view === 'list') {
+            renderListView(container, imageList);
+        } else {
+            renderGridView(container, imageList);
+        }
+
+        updateCarouselPreview();
+    }
+
+    function renderListView(container, imageList) {
+        container.innerHTML = `
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th width="40">
+                                <input type="checkbox" class="form-check-input" id="selectAllCheckbox">
+                            </th>
+                            <th>Preview</th>
+                            <th>Title</th>
+                            <th>Alt Text</th>
+                            <th width="80">Status</th>
+                            <th width="80">Order</th>
+                            <th width="120">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="heroTableBody">
+                        ${imageList.map(image => `
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="form-check-input hero-checkbox" value="${image.id}">
+                                </td>
+                                <td>
+                                    <img src="${image.src}" alt="${image.alt}" class="hero-preview">
+                                </td>
+                                <td>
+                                    <div class="fw-bold">${image.title}</div>
+                                    <small class="text-muted">Order: ${image.order}</small>
+                                </td>
+                                <td>${image.alt}</td>
+                                <td>
+                                    <span class="badge ${image.status === 'active' ? 'status-active' : 'status-inactive'}">
+                                        ${image.status.toUpperCase()}
+                                    </span>
+                                </td>
+                                <td>${image.order}</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="editHero(${image.id})">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteHero(${image.id})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        // Add event listeners to checkboxes
+        addCheckboxListeners();
+    }
+
+    function renderGridView(container, imageList) {
+        container.innerHTML = `
+            <div class="row" id="heroGridBody">
+                ${imageList.map(image => `
+                    <div class="col-md-4 mb-3">
+                        <div class="hero-item">
+                            <div class="hero-item-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <input type="checkbox" class="form-check-input hero-checkbox" value="${image.id}">
+                                    <span class="badge ${image.status === 'active' ? 'status-active' : 'status-inactive'}">
+                                        ${image.status.toUpperCase()}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="hero-item-content">
+                                <img src="${image.src}" alt="${image.alt}" class="hero-preview mb-2">
+                                <h6>${image.title}</h6>
+                                <small class="text-muted">Order: ${image.order}</small>
+                                <div class="action-buttons mt-2">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="editHero(${image.id})">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteHero(${image.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+
+        // Add event listeners to checkboxes
+        addCheckboxListeners();
+    }
+
+    function addCheckboxListeners() {
+        document.querySelectorAll('.hero-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const id = parseInt(this.value);
+                if (this.checked) {
+                    selectedHeroes.add(id);
+                } else {
+                    selectedHeroes.delete(id);
+                }
+                updateBulkActions();
+            });
+        });
+
+        // Select all checkbox functionality
+        const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+        if (selectAllCheckbox) {
+            selectAllCheckbox.addEventListener('change', function() {
+                document.querySelectorAll('.hero-checkbox').forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                    const id = parseInt(checkbox.value);
+                    if (this.checked) {
+                        selectedHeroes.add(id);
+                    } else {
+                        selectedHeroes.delete(id);
+                    }
+                });
+                updateBulkActions();
+            });
+        }
+    }
+
+    function updateBulkActions() {
+        const bulkActions = document.getElementById('bulkActions');
+        const selectedCount = document.getElementById('selectedCount');
+        
+        if (selectedHeroes.size > 0) {
+            bulkActions.style.display = 'block';
+            selectedCount.textContent = selectedHeroes.size;
+        } else {
+            bulkActions.style.display = 'none';
+        }
+    }
+
+    function bulkUpdateStatus(status) {
+        selectedHeroes.forEach(id => {
+            const image = heroImages.find(img => img.id === id);
+            if (image) {
+                image.status = status;
+                image.updated = new Date().toISOString().split('T')[0];
+            }
+        });
+        renderHeroImages();
+        updateStatistics();
+        selectedHeroes.clear();
+        updateBulkActions();
+        showSuccessMessage(`Updated ${selectedHeroes.size} image(s) to ${status}`);
+    }
+
+    function bulkDelete() {
+        selectedHeroes.forEach(id => {
+            heroImages = heroImages.filter(img => img.id !== id);
+        });
+        renderHeroImages();
+        updateStatistics();
+        selectedHeroes.clear();
+        updateBulkActions();
+        showSuccessMessage(`Deleted ${selectedHeroes.size} image(s)`);
+    }
+
+    // Edit Hero functionality
+    window.editHero = function(id) {
+        const image = heroImages.find(img => img.id === id);
+        if (image) {
+            currentEditingId = id;
+            
+            // Populate edit form
+            document.getElementById('editHeroId').value = image.id;
+            document.getElementById('editTitle').value = image.title;
+            document.getElementById('editAlt').value = image.alt;
+            document.getElementById('editOrder').value = image.order;
+            document.getElementById('currentImagePreview').src = image.src;
+            document.getElementById('editActive').checked = image.status === 'active';
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('editHeroModal'));
+            modal.show();
+        }
+    };
+
+    // Delete Hero functionality
+    window.deleteHero = function(id) {
+        const image = heroImages.find(img => img.id === id);
+        if (image) {
+            currentDeletingId = id;
+            
+            // Show delete confirmation
+            document.getElementById('deleteHeroDetails').innerHTML = `
+                <div class="text-center">
+                    <img src="${image.src}" alt="${image.alt}" class="img-fluid rounded mb-3" style="max-height: 150px;">
+                    <h5>${image.title}</h5>
+                    <p class="text-muted">Order: ${image.order} | Status: ${image.status}</p>
+                </div>
+            `;
+            
+            const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            modal.show();
+        }
+    };
+
+    // Image replacement functionality
+    const replaceImageArea = document.getElementById('replaceImageArea');
+    const replaceImageFile = document.getElementById('replaceImageFile');
+
+    replaceImageArea.addEventListener('click', function() {
+        replaceImageFile.click();
+    });
+
+    replaceImageArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.classList.add('dragover');
+    });
+
+    replaceImageArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+    });
+
+    replaceImageArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+            handleImageReplacement(file);
+        }
+    });
+
+    replaceImageFile.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            handleImageReplacement(file);
+        }
+    });
+
+    function handleImageReplacement(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('newImagePreview').innerHTML = `
+                <div class="text-center">
+                    <img src="${e.target.result}" class="img-fluid rounded" style="max-height: 200px;">
+                    <p class="mt-2 mb-0"><small>New image selected</small></p>
+                </div>
+            `;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Save Hero changes
+    document.getElementById('saveHeroChanges').addEventListener('click', function() {
+        const image = heroImages.find(img => img.id === currentEditingId);
+        if (image) {
+            image.title = document.getElementById('editTitle').value;
+            image.alt = document.getElementById('editAlt').value;
+            image.order = parseInt(document.getElementById('editOrder').value);
+            image.status = document.getElementById('editActive').checked ? 'active' : 'inactive';
+            image.updated = new Date().toISOString().split('T')[0];
+            
+            renderHeroImages();
+            updateStatistics();
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('editHeroModal'));
+            modal.hide();
+            
+            showSuccessMessage('Hero image updated successfully!');
+        }
+    });
+
+    // Confirm delete
+    document.getElementById('confirmDelete').addEventListener('click', function() {
+        heroImages = heroImages.filter(img => img.id !== currentDeletingId);
+        renderHeroImages();
+        updateStatistics();
+        
+        const modal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
+        modal.hide();
+        
+        showSuccessMessage('Hero image deleted successfully!');
+    });
+
+    function updateStatistics() {
+        const total = heroImages.length;
+        const active = heroImages.filter(img => img.status === 'active').length;
+        
+        document.getElementById('totalHeroes').textContent = total;
+        document.getElementById('activeHeroes').textContent = active;
+    }
+
+    function showSuccessMessage(message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
+        alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        alertDiv.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        setTimeout(function() {
+            alertDiv.remove();
+        }, 5000);
+    }
+});
+</script>
+
+</body>
+</html>

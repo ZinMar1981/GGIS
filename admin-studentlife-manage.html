@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Student Life Management | GGIS International School</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/logo/small_logo_background.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .manage-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .studentlife-item {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .studentlife-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .studentlife-item-header {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .studentlife-item-content {
+            padding: 1rem;
+        }
+        .status-active {
+            background: #28a745;
+            color: white;
+        }
+        .status-inactive {
+            background: #6c757d;
+            color: white;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .search-filter {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .edit-modal .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .bulk-actions {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .stats-card {
+            border-left: 4px solid var(--primary);
+            background: #f8f9fa;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+        .studentlife-preview {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+        .studentlife-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .studentlife-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            background: white;
+        }
+        .studentlife-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        .studentlife-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .studentlife-content {
+            padding: 1rem;
+        }
+        .studentlife-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        .studentlife-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .studentlife-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #999;
+        }
+        .category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .category-activities {
+            background: #007bff;
+            color: white;
+        }
+        .category-clubs {
+            background: #28a745;
+            color: white;
+        }
+        .category-sports {
+            background: #ffc107;
+            color: #212529;
+        }
+        .category-arts {
+            background: #dc3545;
+            color: white;
+        }
+        .category-achievements {
+            background: #6f42c1;
+            color: white;
+        }
+        .image-upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .image-upload-area:hover {
+            border-color: var(--primary);
+            background: #f8f9fa;
+        }
+        .image-upload-area.dragover {
+            border-color: var(--primary);
+            background: #e3f2fd;
+        }
+        .view-mode-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .view-mode-toggle button {
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Top Bar -->
+<div class="top-bar py-2 text-white">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white text-decoration-none" href="index.html">
+                <img src="assets/img/logo/logo_no_background.png" alt="GGIS Logo" class="top-bar-logo me-3" loading="lazy">
+                International School
+            </a>
+        </div>
+        <div>
+            <!-- Contact Info -->   
+            <i class="fas fa-phone"></i> <a class="top-bar-contact-info" href="tel:+9509786008294">+95 09 786 008 294</a> <i class="fas fa-envelope ms-5"></i> <a class="top-bar-contact-info" href="mailto:info@greatestguideline.edu.mm">info@greatestguideline.edu.mm</a>
+            <span class="social-icons">                
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a>                
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">Instagram</span></a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" class="text-white fs-5" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">YouTube</span></a>
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Header -->
+<div class="admin-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-users me-3"></i>Admin Student Life Management
+                </h1>
+                <p class="lead mb-0">Edit, delete, and manage all student life posts</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="admin-dashboard.html" class="btn btn-light me-2">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="admin-student-life-upload.html" class="btn btn-outline-light">
+                    <i class="fas fa-plus me-2"></i>Add Student Life
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <!-- Statistics Overview -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-users text-primary"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="totalStudentLife">15</h3>
+                                    <small class="text-muted">Total Posts</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="activeStudentLife">12</h3>
+                                    <small class="text-muted">Active</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-folder text-warning"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="totalCategories">5</h3>
+                                    <small class="text-muted">Categories</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-calendar text-info"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="recentUploads">6</h3>
+                                    <small class="text-muted">This Month</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Life Preview -->
+                <div class="studentlife-preview">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-eye me-2 text-primary"></i>Live Preview (Student Life Style)
+                        </h5>
+                        <button class="btn btn-sm btn-outline-secondary" id="refreshPreview">
+                            <i class="fas fa-sync-alt me-1"></i>Refresh
+                        </button>
+                    </div>
+                    
+                    <div class="studentlife-grid" id="studentlifePreview">
+                        <!-- Student life items will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="search-filter">
+                    <div class="row align-items-end">
+                        <div class="col-md-3">
+                            <label for="searchInput" class="form-label fw-bold">Search Posts</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="searchInput" placeholder="Search by title or content...">
+                                <button class="btn btn-outline-secondary" type="button" id="clearSearch">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="categoryFilter" class="form-label fw-bold">Category</label>
+                            <select class="form-select" id="categoryFilter">
+                                <option value="">All Categories</option>
+                                <option value="activities">Activities</option>
+                                <option value="clubs">Clubs</option>
+                                <option value="sports">Sports</option>
+                                <option value="arts">Arts</option>
+                                <option value="achievements">Achievements</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="statusFilter" class="form-label fw-bold">Status</label>
+                            <select class="form-select" id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="sortBy" class="form-label fw-bold">Sort By</label>
+                            <select class="form-select" id="sortBy">
+                                <option value="date">Upload Date</option>
+                                <option value="title">Title (A-Z)</option>
+                                <option value="category">Category</option>
+                                <option value="views">Most Viewed</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="viewMode" class="form-label fw-bold">View Mode</label>
+                            <div class="view-mode-toggle">
+                                <button type="button" class="btn btn-outline-primary" id="gridViewBtn">
+                                    <i class="fas fa-th me-1"></i>Grid
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" id="listViewBtn">
+                                    <i class="fas fa-list me-1"></i>List
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="bulk-actions" id="bulkActions" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="me-3"><strong>Selected: <span id="selectedCount">0</span> items</strong></span>
+                            <button class="btn btn-success btn-sm me-2" id="bulkActivate">
+                                <i class="fas fa-check me-1"></i>Activate
+                            </button>
+                            <button class="btn btn-warning btn-sm me-2" id="bulkDeactivate">
+                                <i class="fas fa-pause me-1"></i>Deactivate
+                            </button>
+                            <button class="btn btn-danger btn-sm" id="bulkDelete">
+                                <i class="fas fa-trash me-1"></i>Delete Selected
+                            </button>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm" id="clearSelection">
+                            <i class="fas fa-times me-1"></i>Clear Selection
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Student Life List Section -->
+                <div class="manage-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="h3 mb-0">
+                            <i class="fas fa-list me-2 text-primary"></i>Student Life Posts List
+                        </h3>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-2" id="selectAll">
+                                <i class="fas fa-check-square me-1"></i>Select All
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="refreshList">
+                                <i class="fas fa-sync-alt me-1"></i>Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Grid View -->
+                    <div id="gridView" class="studentlife-grid">
+                        <!-- Student life items will be populated here -->
+                    </div>
+
+                    <!-- List View -->
+                    <div id="listView" class="table-responsive" style="display: none;">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="40">
+                                        <input type="checkbox" class="form-check-input" id="selectAllCheckbox">
+                                    </th>
+                                    <th>Image</th>
+                                    <th>Title</th>
+                                    <th width="120">Category</th>
+                                    <th width="100">Status</th>
+                                    <th width="120">Upload Date</th>
+                                    <th width="120">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentlifeTableBody">
+                                <!-- Student life items will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav aria-label="Student Life pagination">
+                        <ul class="pagination justify-content-center" id="pagination">
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Edit Student Life Modal -->
+<div class="modal fade" id="editStudentLifeModal" tabindex="-1" aria-labelledby="editStudentLifeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editStudentLifeModalLabel">
+                    <i class="fas fa-edit me-2"></i>Edit Student Life Post
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body edit-modal">
+                <form id="editStudentLifeForm">
+                    <input type="hidden" id="editStudentLifeId">
+                    
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label for="editTitle" class="form-label fw-bold">Post Title</label>
+                                <input type="text" class="form-control" id="editTitle" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="editCategory" class="form-label fw-bold">Category</label>
+                                <select class="form-select" id="editCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="activities">Activities</option>
+                                    <option value="clubs">Clubs</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="arts">Arts</option>
+                                    <option value="achievements">Achievements</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editDescription" class="form-label fw-bold">Description</label>
+                        <textarea class="form-control" id="editDescription" rows="4" required></textarea>
+                        <div class="form-text">Maximum 1000 characters</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editTags" class="form-label fw-bold">Tags (comma separated)</label>
+                                <input type="text" class="form-control" id="editTags" placeholder="students, learning, activities">
+                                <div class="form-text">Add relevant tags for better searchability</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editUploadDate" class="form-label fw-bold">Upload Date</label>
+                                <input type="date" class="form-control" id="editUploadDate" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Current Image</label>
+                        <div class="text-center mb-3">
+                            <img id="currentImagePreview" class="img-fluid rounded" style="max-height: 300px;">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Replace Image (Optional)</label>
+                        <div class="image-upload-area" id="replaceImageArea">
+                            <i class="fas fa-image fa-2x text-muted mb-2"></i>
+                            <p class="mb-0">Click to upload new image or drag & drop</p>
+                            <small class="text-muted">Recommended: 1200x800px (landscape)</small>
+                            <input type="file" id="replaceImageFile" accept="image/*" style="display: none;">
+                        </div>
+                        <div id="newImagePreview" class="mt-3"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="editActive">
+                            <label class="form-check-label" for="editActive">
+                                <strong>Active Post</strong>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveStudentLifeChanges">
+                    <i class="fas fa-save me-2"></i>Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">
+                    <i class="fas fa-trash me-2 text-danger"></i>Confirm Delete
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this student life post?</p>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Warning:</strong> This action cannot be undone.
+                </div>
+                <div id="deleteStudentLifeDetails"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDelete">
+                    <i class="fas fa-trash me-2"></i>Delete Post
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="useful-links">
+                    <h5>Useful Links</h5>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home me-2"></i>Home</a></li>
+                        <li><a href="academics.html"><i class="fas fa-graduation-cap me-2"></i>Academic Programs</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-user-plus me-2"></i>Admissions</a></li>
+                        <li><a href="studentlife.html"><i class="fas fa-users me-2"></i>Student Life</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope me-2"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact Information</h5>
+                <p class="footer-contact-info"><i class="fas fa-map-marker-alt me-3"></i> Corner of 58 & 127, Mandalay, Myanmar, 05051</p>
+                <p class="footer-contact-info"><i class="fas fa-phone me-3"></i><a href="tel:+9509786008294" class="phone">+95 09 786 008 294</a></p>
+                <p class="footer-contact-info"><i class="fas fa-envelope me-3"></i><a href="mailto:info@greatestguideline.edu.mm" class="phone">info@greatestguideline.edu.mm</a></p>
+                <h6 class="mt-3"><i class="fas fa-clock me-3"></i>Office Hours</h6>
+                <p class="mb-1 ms-5">Mon–Fri: 8:00 AM – 4:30 PM</p>
+                <p class="ms-5">Sat: 9:00 AM – 1:00 PM · Sun: Closed</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe to our newsletter for latest updates and news.</p>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address">
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                </form>
+                <div class="social-links">
+                    <h5>Follow Us</h5>
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 bg-white">
+
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2026 GGIS International School. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#" class="text-white me-3">Privacy Policy</a>
+                <a href="#" class="text-white">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Sample student life data
+    let studentLifePosts = [
+        {
+            id: 1,
+            title: "Annual Sports Competition",
+            category: "sports",
+            description: "Students participating in various athletic competitions and showcasing their sportsmanship and teamwork skills.",
+            tags: ["sports", "competition", "athletics", "teamwork"],
+            image: "./assets/img/student_life/image_01.jpg",
+            status: "active",
+            uploadDate: "2024-01-15",
+            views: 450,
+            updated: "2024-01-20"
+        },
+        {
+            id: 2,
+            title: "Science Fair Exhibition",
+            category: "activities",
+            description: "Students displaying their innovative science projects and experiments during the annual science fair.",
+            tags: ["science", "exhibition", "projects", "innovation"],
+            image: "./assets/img/student_life/image_02.jpg",
+            status: "active",
+            uploadDate: "2024-01-18",
+            views: 320,
+            updated: "2024-01-18"
+        },
+        {
+            id: 3,
+            title: "Drama Club Performance",
+            category: "clubs",
+            description: "Drama club members performing a theatrical production showcasing their acting and production skills.",
+            tags: ["drama", "theater", "performance", "arts"],
+            image: "./assets/img/student_life/image_03.jpg",
+            status: "active",
+            uploadDate: "2024-01-20",
+            views: 280,
+            updated: "2024-01-20"
+        },
+        {
+            id: 4,
+            title: "Art Gallery Opening",
+            category: "arts",
+            description: "Student artwork displayed in the school gallery, featuring paintings, sculptures, and digital art.",
+            tags: ["art", "gallery", "creativity", "exhibition"],
+            image: "./assets/img/student_life/image_04.jpg",
+            status: "active",
+            uploadDate: "2024-01-22",
+            views: 390,
+            updated: "2024-01-22"
+        },
+        {
+            id: 5,
+            title: "Academic Excellence Awards",
+            category: "achievements",
+            description: "Students receiving recognition for outstanding academic performance and leadership qualities.",
+            tags: ["academic", "excellence", "awards", "achievement"],
+            image: "./assets/img/student_life/image_05.jpg",
+            status: "inactive",
+            uploadDate: "2024-01-25",
+            views: 180,
+            updated: "2024-01-25"
+        }
+    ];
+
+    let selectedStudentLife = new Set();
+    let currentEditingId = null;
+    let currentDeletingId = null;
+    let currentViewMode = 'grid';
+
+    // Initialize the page
+    renderStudentLife();
+    updateStatistics();
+    updateStudentLifePreview();
+
+    // View mode toggle
+    document.getElementById('gridViewBtn').addEventListener('click', function() {
+        currentViewMode = 'grid';
+        document.getElementById('gridView').style.display = 'grid';
+        document.getElementById('listView').style.display = 'none';
+        this.classList.add('btn-primary');
+        this.classList.remove('btn-outline-primary');
+        document.getElementById('listViewBtn').classList.add('btn-outline-secondary');
+        document.getElementById('listViewBtn').classList.remove('btn-secondary');
+    });
+
+    document.getElementById('listViewBtn').addEventListener('click', function() {
+        currentViewMode = 'list';
+        document.getElementById('gridView').style.display = 'none';
+        document.getElementById('listView').style.display = 'block';
+        this.classList.add('btn-secondary');
+        this.classList.remove('btn-outline-secondary');
+        document.getElementById('gridViewBtn').classList.add('btn-outline-primary');
+        document.getElementById('gridViewBtn').classList.remove('btn-primary');
+    });
+
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+
+    searchInput.addEventListener('input', function() {
+        filterAndRenderStudentLife();
+    });
+
+    clearSearch.addEventListener('click', function() {
+        searchInput.value = '';
+        filterAndRenderStudentLife();
+    });
+
+    // Filter functionality
+    const categoryFilter = document.getElementById('categoryFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const sortBy = document.getElementById('sortBy');
+
+    categoryFilter.addEventListener('change', filterAndRenderStudentLife);
+    statusFilter.addEventListener('change', filterAndRenderStudentLife);
+    sortBy.addEventListener('change', filterAndRenderStudentLife);
+
+    // Select all functionality
+    const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+    const selectAllBtn = document.getElementById('selectAll');
+
+    selectAllCheckbox.addEventListener('change', function() {
+        if (this.checked) {
+            document.querySelectorAll('.studentlife-checkbox').forEach(checkbox => {
+                checkbox.checked = true;
+                selectedStudentLife.add(parseInt(checkbox.value));
+            });
+        } else {
+            document.querySelectorAll('.studentlife-checkbox').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            selectedStudentLife.clear();
+        }
+        updateBulkActions();
+    });
+
+    selectAllBtn.addEventListener('click', function() {
+        selectAllCheckbox.checked = true;
+        selectAllCheckbox.dispatchEvent(new Event('change'));
+    });
+
+    // Clear selection
+    document.getElementById('clearSelection').addEventListener('click', function() {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.dispatchEvent(new Event('change'));
+    });
+
+    // Bulk actions
+    document.getElementById('bulkActivate').addEventListener('click', function() {
+        bulkUpdateStatus('active');
+    });
+
+    document.getElementById('bulkDeactivate').addEventListener('click', function() {
+        bulkUpdateStatus('inactive');
+    });
+
+    document.getElementById('bulkDelete').addEventListener('click', function() {
+        if (confirm(`Are you sure you want to delete ${selectedStudentLife.size} post(s)?`)) {
+            bulkDelete();
+        }
+    });
+
+    // Refresh buttons
+    document.getElementById('refreshList').addEventListener('click', function() {
+        location.reload();
+    });
+
+    document.getElementById('refreshPreview').addEventListener('click', function() {
+        updateStudentLifePreview();
+    });
+
+    function filterAndRenderStudentLife() {
+        let filteredPosts = [...studentLifePosts];
+
+        // Apply search filter
+        const searchTerm = searchInput.value.toLowerCase();
+        if (searchTerm) {
+            filteredPosts = filteredPosts.filter(post => 
+                post.title.toLowerCase().includes(searchTerm) || 
+                post.description.toLowerCase().includes(searchTerm) ||
+                post.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+            );
+        }
+
+        // Apply category filter
+        const category = categoryFilter.value;
+        if (category) {
+            filteredPosts = filteredPosts.filter(post => post.category === category);
+        }
+
+        // Apply status filter
+        const status = statusFilter.value;
+        if (status) {
+            filteredPosts = filteredPosts.filter(post => post.status === status);
+        }
+
+        // Apply sorting
+        const sortOption = sortBy.value;
+        filteredPosts.sort((a, b) => {
+            switch(sortOption) {
+                case 'date': return new Date(b.uploadDate) - new Date(a.uploadDate);
+                case 'title': return a.title.localeCompare(b.title);
+                case 'category': return a.category.localeCompare(b.category);
+                case 'views': return b.views - a.views;
+                default: return new Date(b.uploadDate) - new Date(a.uploadDate);
+            }
+        });
+
+        renderStudentLife(filteredPosts);
+    }
+
+    function renderStudentLife(postList = studentLifePosts) {
+        if (currentViewMode === 'grid') {
+            renderGridView(postList);
+        } else {
+            renderListView(postList);
+        }
+        updateStudentLifePreview();
+    }
+
+    function renderGridView(postList) {
+        const gridView = document.getElementById('gridView');
+        gridView.innerHTML = '';
+
+        postList.forEach(post => {
+            const postCard = document.createElement('div');
+            postCard.className = 'studentlife-item';
+            postCard.innerHTML = `
+                <div class="studentlife-item-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <input type="checkbox" class="form-check-input studentlife-checkbox" value="${post.id}">
+                        <span class="category-badge category-${post.category}">${getCategoryName(post.category)}</span>
+                    </div>
+                </div>
+                <div class="studentlife-item-content">
+                    <img src="${post.image}" alt="${post.title}" class="studentlife-image mb-2">
+                    <h6 class="studentlife-title">${post.title}</h6>
+                    <p class="studentlife-description">${post.description.substring(0, 100)}${post.description.length > 100 ? '...' : ''}</p>
+                    <div class="studentlife-meta">
+                        <span><i class="fas fa-eye me-1"></i>${post.views} views</span>
+                        <span><i class="fas fa-calendar me-1"></i>${formatDate(post.uploadDate)}</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="badge ${post.status === 'active' ? 'status-active' : 'status-inactive'}">
+                            ${post.status.toUpperCase()}
+                        </span>
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-outline-primary" onclick="editStudentLife(${post.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteStudentLife(${post.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            gridView.appendChild(postCard);
+        });
+
+        // Add event listeners to checkboxes
+        document.querySelectorAll('.studentlife-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const id = parseInt(this.value);
+                if (this.checked) {
+                    selectedStudentLife.add(id);
+                } else {
+                    selectedStudentLife.delete(id);
+                }
+                updateBulkActions();
+            });
+        });
+    }
+
+    function renderListView(postList) {
+        const tbody = document.getElementById('studentlifeTableBody');
+        tbody.innerHTML = '';
+
+        postList.forEach(post => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>
+                    <input type="checkbox" class="form-check-input studentlife-checkbox" value="${post.id}">
+                </td>
+                <td>
+                    <img src="${post.image}" alt="${post.title}" class="rounded" style="width: 80px; height: 45px; object-fit: cover;">
+                </td>
+                <td>
+                    <div class="fw-bold">${post.title}</div>
+                    <small class="text-muted">${post.description.substring(0, 50)}${post.description.length > 50 ? '...' : ''}</small>
+                </td>
+                <td>
+                    <span class="category-badge category-${post.category}">${getCategoryName(post.category)}</span>
+                </td>
+                <td>
+                    <span class="badge ${post.status === 'active' ? 'status-active' : 'status-inactive'}">
+                        ${post.status.toUpperCase()}
+                    </span>
+                </td>
+                <td>
+                    <small>${formatDate(post.uploadDate)}</small>
+                </td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn btn-sm btn-outline-primary" onclick="editStudentLife(${post.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteStudentLife(${post.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        // Add event listeners to checkboxes
+        document.querySelectorAll('.studentlife-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const id = parseInt(this.value);
+                if (this.checked) {
+                    selectedStudentLife.add(id);
+                } else {
+                    selectedStudentLife.delete(id);
+                }
+                updateBulkActions();
+            });
+        });
+    }
+
+    function updateStudentLifePreview() {
+        const preview = document.getElementById('studentlifePreview');
+        preview.innerHTML = '';
+
+        const activePosts = studentLifePosts.filter(post => post.status === 'active');
+        
+        if (activePosts.length === 0) {
+            preview.innerHTML = '<div class="col-12 text-center text-muted">No active posts to display</div>';
+            return;
+        }
+
+        activePosts.forEach(post => {
+            const postCard = document.createElement('div');
+            postCard.className = 'studentlife-card';
+            postCard.innerHTML = `
+                <img src="${post.image}" alt="${post.title}" class="studentlife-image">
+                <div class="studentlife-content">
+                    <h6 class="studentlife-title">${post.title}</h6>
+                    <p class="studentlife-description">${post.description.substring(0, 80)}${post.description.length > 80 ? '...' : ''}</p>
+                    <div class="studentlife-meta">
+                        <span class="category-badge category-${post.category}">${getCategoryName(post.category)}</span>
+                        <span><i class="fas fa-calendar me-1"></i>${formatDate(post.uploadDate)}</span>
+                    </div>
+                </div>
+            `;
+            preview.appendChild(postCard);
+        });
+    }
+
+    function getCategoryName(category) {
+        const names = {
+            activities: 'Activities',
+            clubs: 'Clubs',
+            sports: 'Sports',
+            arts: 'Arts',
+            achievements: 'Achievements'
+        };
+        return names[category] || category;
+    }
+
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function updateBulkActions() {
+        const bulkActions = document.getElementById('bulkActions');
+        const selectedCount = document.getElementById('selectedCount');
+        
+        if (selectedStudentLife.size > 0) {
+            bulkActions.style.display = 'block';
+            selectedCount.textContent = selectedStudentLife.size;
+        } else {
+            bulkActions.style.display = 'none';
+        }
+    }
+
+    function bulkUpdateStatus(status) {
+        selectedStudentLife.forEach(id => {
+            const post = studentLifePosts.find(p => p.id === id);
+            if (post) {
+                post.status = status;
+                post.updated = new Date().toISOString().split('T')[0];
+            }
+        });
+        renderStudentLife();
+        updateStatistics();
+        selectedStudentLife.clear();
+        updateBulkActions();
+        showSuccessMessage(`Updated ${selectedStudentLife.size} post(s) to ${status}`);
+    }
+
+    function bulkDelete() {
+        selectedStudentLife.forEach(id => {
+            studentLifePosts = studentLifePosts.filter(p => p.id !== id);
+        });
+        renderStudentLife();
+        updateStatistics();
+        selectedStudentLife.clear();
+        updateBulkActions();
+        showSuccessMessage(`Deleted ${selectedStudentLife.size} post(s)`);
+    }
+
+    // Edit Student Life functionality
+    window.editStudentLife = function(id) {
+        const post = studentLifePosts.find(p => p.id === id);
+        if (post) {
+            currentEditingId = id;
+            
+            // Populate edit form
+            document.getElementById('editStudentLifeId').value = post.id;
+            document.getElementById('editTitle').value = post.title;
+            document.getElementById('editCategory').value = post.category;
+            document.getElementById('editDescription').value = post.description;
+            document.getElementById('editTags').value = post.tags.join(', ');
+            document.getElementById('editUploadDate').value = post.uploadDate;
+            document.getElementById('currentImagePreview').src = post.image;
+            document.getElementById('editActive').checked = post.status === 'active';
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('editStudentLifeModal'));
+            modal.show();
+        }
+    };
+
+    // Delete Student Life functionality
+    window.deleteStudentLife = function(id) {
+        const post = studentLifePosts.find(p => p.id === id);
+        if (post) {
+            currentDeletingId = id;
+            
+            // Show delete confirmation
+            document.getElementById('deleteStudentLifeDetails').innerHTML = `
+                <div class="text-center">
+                    <img src="${post.image}" alt="${post.title}" class="img-fluid rounded mb-3" style="max-height: 150px;">
+                    <h6>${post.title}</h6>
+                    <p class="text-muted">${post.description.substring(0, 100)}${post.description.length > 100 ? '...' : ''}</p>
+                    <div class="mb-2">
+                        <span class="category-badge category-${post.category}">${getCategoryName(post.category)}</span>
+                        <span class="badge ${post.status === 'active' ? 'status-active' : 'status-inactive'} ms-2">
+                            ${post.status.toUpperCase()}
+                        </span>
+                    </div>
+                    <small>Views: ${post.views} | Upload: ${formatDate(post.uploadDate)}</small>
+                </div>
+            `;
+            
+            const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            modal.show();
+        }
+    };
+
+    // Image replacement functionality
+    const replaceImageArea = document.getElementById('replaceImageArea');
+    const replaceImageFile = document.getElementById('replaceImageFile');
+
+    replaceImageArea.addEventListener('click', function() {
+        replaceImageFile.click();
+    });
+
+    replaceImageArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.classList.add('dragover');
+    });
+
+    replaceImageArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+    });
+
+    replaceImageArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+            handleImageReplacement(file);
+        }
+    });
+
+    replaceImageFile.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            handleImageReplacement(file);
+        }
+    });
+
+    function handleImageReplacement(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('newImagePreview').innerHTML = `
+                <div class="text-center">
+                    <img src="${e.target.result}" class="img-fluid rounded" style="max-height: 200px;">
+                    <p class="mt-2 mb-0"><small>New image selected</small></p>
+                </div>
+            `;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Save Student Life changes
+    document.getElementById('saveStudentLifeChanges').addEventListener('click', function() {
+        const post = studentLifePosts.find(p => p.id === currentEditingId);
+        if (post) {
+            post.title = document.getElementById('editTitle').value;
+            post.category = document.getElementById('editCategory').value;
+            post.description = document.getElementById('editDescription').value;
+            post.tags = document.getElementById('editTags').value.split(',').map(tag => tag.trim()).filter(tag => tag);
+            post.uploadDate = document.getElementById('editUploadDate').value;
+            post.status = document.getElementById('editActive').checked ? 'active' : 'inactive';
+            post.updated = new Date().toISOString().split('T')[0];
+            
+            renderStudentLife();
+            updateStatistics();
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('editStudentLifeModal'));
+            modal.hide();
+            
+            showSuccessMessage('Student life post updated successfully!');
+        }
+    });
+
+    // Confirm delete
+    document.getElementById('confirmDelete').addEventListener('click', function() {
+        studentLifePosts = studentLifePosts.filter(p => p.id !== currentDeletingId);
+        renderStudentLife();
+        updateStatistics();
+        
+        const modal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
+        modal.hide();
+        
+        showSuccessMessage('Student life post deleted successfully!');
+    });
+
+    function updateStatistics() {
+        const total = studentLifePosts.length;
+        const active = studentLifePosts.filter(p => p.status === 'active').length;
+        const categories = [...new Set(studentLifePosts.map(p => p.category))].length;
+        const currentMonth = new Date().getMonth();
+        const currentYear = new Date().getFullYear();
+        const recentUploads = studentLifePosts.filter(p => {
+            const uploadDate = new Date(p.uploadDate);
+            return uploadDate.getMonth() === currentMonth && uploadDate.getFullYear() === currentYear;
+        }).length;
+        
+        document.getElementById('totalStudentLife').textContent = total;
+        document.getElementById('activeStudentLife').textContent = active;
+        document.getElementById('totalCategories').textContent = categories;
+        document.getElementById('recentUploads').textContent = recentUploads;
+    }
+
+    function showSuccessMessage(message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
+        alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        alertDiv.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        setTimeout(function() {
+            alertDiv.remove();
+        }, 5000);
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin News Management | GGIS International School</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/logo/small_logo_background.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .manage-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .news-item {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .news-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .news-item-header {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .news-item-content {
+            padding: 1rem;
+        }
+        .status-active {
+            background: #28a745;
+            color: white;
+        }
+        .status-inactive {
+            background: #6c757d;
+            color: white;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .search-filter {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .edit-modal .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .bulk-actions {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .stats-card {
+            border-left: 4px solid var(--primary);
+            background: #f8f9fa;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+        .type-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .type-news {
+            background: #007bff;
+            color: white;
+        }
+        .type-announcement {
+            background: #28a745;
+            color: white;
+        }
+        .type-event {
+            background: #ffc107;
+            color: #212529;
+        }
+        .news-preview {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+        .news-card {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+        .news-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .news-card-body {
+            padding: 1rem;
+        }
+        .event-calendar {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+        .calendar-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .calendar-table th,
+        .calendar-table td {
+            border: 1px solid #dee2e6;
+            padding: 0.5rem;
+            text-align: center;
+        }
+        .calendar-table th {
+            background: var(--primary);
+            color: white;
+        }
+        .calendar-table .event-day {
+            background: #fff3cd;
+            font-weight: bold;
+        }
+        .character-count {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        .image-upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .image-upload-area:hover {
+            border-color: var(--primary);
+            background: #f8f9fa;
+        }
+        .image-upload-area.dragover {
+            border-color: var(--primary);
+            background: #e3f2fd;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Top Bar -->
+<div class="top-bar py-2 text-white">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white text-decoration-none" href="index.html">
+                <img src="assets/img/logo/logo_no_background.png" alt="GGIS Logo" class="top-bar-logo me-3" loading="lazy">
+                International School
+            </a>
+        </div>
+        <div>
+            <!-- Contact Info -->   
+            <i class="fas fa-phone"></i> <a class="top-bar-contact-info" href="tel:+9509786008294">+95 09 786 008 294</a> <i class="fas fa-envelope ms-5"></i> <a class="top-bar-contact-info" href="mailto:info@greatestguideline.edu.mm">info@greatestguideline.edu.mm</a>
+            <span class="social-icons">                
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a>                
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">Instagram</span></a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" class="text-white fs-5" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">YouTube</span></a>
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Header -->
+<div class="admin-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-newspaper me-3"></i>Admin News Management
+                </h1>
+                <p class="lead mb-0">Edit, delete, and manage all news and event posts</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="admin-dashboard.html" class="btn btn-light me-2">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="admin-news-events-upload.html" class="btn btn-outline-light">
+                    <i class="fas fa-plus me-2"></i>Add News/Event
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <!-- Statistics Overview -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-newspaper text-primary"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="totalNews">12</h3>
+                                    <small class="text-muted">Total Posts</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="activeNews">10</h3>
+                                    <small class="text-muted">Active</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-calendar-alt text-warning"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="upcomingEvents">4</h3>
+                                    <small class="text-muted">Upcoming Events</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-bullhorn text-info"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="announcements">3</h3>
+                                    <small class="text-muted">Announcements</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- News Cards Preview -->
+                <div class="news-preview">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-eye me-2 text-primary"></i>Live Preview (News Cards)
+                        </h5>
+                        <button class="btn btn-sm btn-outline-secondary" id="refreshPreview">
+                            <i class="fas fa-sync-alt me-1"></i>Refresh
+                        </button>
+                    </div>
+                    
+                    <div class="row" id="newsCardsPreview">
+                        <!-- News cards will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Event Calendar Preview -->
+                <div class="event-calendar">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-calendar me-2 text-primary"></i>Event Calendar Preview
+                        </h5>
+                        <button class="btn btn-sm btn-outline-secondary" id="refreshCalendar">
+                            <i class="fas fa-sync-alt me-1"></i>Refresh
+                        </button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="calendar-table" id="eventCalendarPreview">
+                            <!-- Calendar will be populated here -->
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="search-filter">
+                    <div class="row align-items-end">
+                        <div class="col-md-3">
+                            <label for="searchInput" class="form-label fw-bold">Search Posts</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="searchInput" placeholder="Search by title or content...">
+                                <button class="btn btn-outline-secondary" type="button" id="clearSearch">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="typeFilter" class="form-label fw-bold">Post Type</label>
+                            <select class="form-select" id="typeFilter">
+                                <option value="">All Types</option>
+                                <option value="news">News</option>
+                                <option value="announcement">Announcement</option>
+                                <option value="event">Event</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="statusFilter" class="form-label fw-bold">Status</label>
+                            <select class="form-select" id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="monthFilter" class="form-label fw-bold">Month</label>
+                            <select class="form-select" id="monthFilter">
+                                <option value="">All Months</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="sortBy" class="form-label fw-bold">Sort By</label>
+                            <select class="form-select" id="sortBy">
+                                <option value="date">Posted Date</option>
+                                <option value="title">Title (A-Z)</option>
+                                <option value="type">Post Type</option>
+                                <option value="eventDate">Event Date</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="bulk-actions" id="bulkActions" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="me-3"><strong>Selected: <span id="selectedCount">0</span> items</strong></span>
+                            <button class="btn btn-success btn-sm me-2" id="bulkActivate">
+                                <i class="fas fa-check me-1"></i>Activate
+                            </button>
+                            <button class="btn btn-warning btn-sm me-2" id="bulkDeactivate">
+                                <i class="fas fa-pause me-1"></i>Deactivate
+                            </button>
+                            <button class="btn btn-danger btn-sm" id="bulkDelete">
+                                <i class="fas fa-trash me-1"></i>Delete Selected
+                            </button>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm" id="clearSelection">
+                            <i class="fas fa-times me-1"></i>Clear Selection
+                        </button>
+                    </div>
+                </div>
+
+                <!-- News Posts List Section -->
+                <div class="manage-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="h3 mb-0">
+                            <i class="fas fa-list me-2 text-primary"></i>News & Events List
+                        </h3>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-2" id="selectAll">
+                                <i class="fas fa-check-square me-1"></i>Select All
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="refreshList">
+                                <i class="fas fa-sync-alt me-1"></i>Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="40">
+                                        <input type="checkbox" class="form-check-input" id="selectAllCheckbox">
+                                    </th>
+                                    <th>Preview</th>
+                                    <th>Title</th>
+                                    <th width="100">Type</th>
+                                    <th width="120">Date</th>
+                                    <th width="80">Status</th>
+                                    <th width="120">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="newsTableBody">
+                                <!-- News items will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav aria-label="News pagination">
+                        <ul class="pagination justify-content-center" id="pagination">
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Edit News Modal -->
+<div class="modal fade" id="editNewsModal" tabindex="-1" aria-labelledby="editNewsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editNewsModalLabel">
+                    <i class="fas fa-edit me-2"></i>Edit News/Event Post
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body edit-modal">
+                <form id="editNewsForm">
+                    <input type="hidden" id="editNewsId">
+                    
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label for="editTitle" class="form-label fw-bold">Title</label>
+                                <input type="text" class="form-control" id="editTitle" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="editType" class="form-label fw-bold">Post Type</label>
+                                <select class="form-select" id="editType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="news">News</option>
+                                    <option value="announcement">Announcement</option>
+                                    <option value="event">Event</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editDate" class="form-label fw-bold">Posted Date</label>
+                                <input type="date" class="form-control" id="editDate" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="eventDateField">
+                            <div class="mb-3">
+                                <label for="editEventDate" class="form-label fw-bold">Event Date</label>
+                                <input type="date" class="form-control" id="editEventDate">
+                                <small class="text-muted">For events only</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editContent" class="form-label fw-bold">Content</label>
+                        <textarea class="form-control" id="editContent" rows="6" required></textarea>
+                        <div class="character-count">
+                            <span id="contentCharCount">0</span> / 2000 characters
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Current Image</label>
+                        <div class="text-center mb-3">
+                            <img id="currentImagePreview" class="img-fluid rounded" style="max-height: 200px;">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Replace Image (Optional)</label>
+                        <div class="image-upload-area" id="replaceImageArea">
+                            <i class="fas fa-image fa-2x text-muted mb-2"></i>
+                            <p class="mb-0">Click to upload new image or drag & drop</p>
+                            <small class="text-muted">Recommended: 800x400px (landscape)</small>
+                            <input type="file" id="replaceImageFile" accept="image/*" style="display: none;">
+                        </div>
+                        <div id="newImagePreview" class="mt-3"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="editActive">
+                            <label class="form-check-label" for="editActive">
+                                <strong>Active Post</strong>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveNewsChanges">
+                    <i class="fas fa-save me-2"></i>Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">
+                    <i class="fas fa-trash me-2 text-danger"></i>Confirm Delete
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this news/event post?</p>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Warning:</strong> This action cannot be undone.
+                </div>
+                <div id="deleteNewsDetails"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDelete">
+                    <i class="fas fa-trash me-2"></i>Delete Post
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Calendar Event Modal -->
+<div class="modal fade" id="calendarEventModal" tabindex="-1" aria-labelledby="calendarEventModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="calendarEventModalLabel">
+                    <i class="fas fa-calendar-alt me-2"></i>Events for <span id="selectedDate"></span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="dayEventsList">
+                    <!-- Events will be populated here -->
+                </div>
+                
+                <hr>
+                
+                <h6 class="mb-3">
+                    <i class="fas fa-plus me-2"></i>Add New Event
+                </h6>
+                <form id="quickEventForm">
+                    <div class="mb-3">
+                        <label for="quickEventTitle" class="form-label fw-bold">Event Title</label>
+                        <input type="text" class="form-control" id="quickEventTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="quickEventContent" class="form-label fw-bold">Event Description</label>
+                        <textarea class="form-control" id="quickEventContent" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="quickEventImage" class="form-label fw-bold">Event Image</label>
+                        <input type="file" class="form-control" id="quickEventImage" accept="image/*">
+                        <small class="text-muted">Optional: Upload an image for the event</small>
+                    </div>
+                    <input type="hidden" id="quickEventDate">
+                    <input type="hidden" id="quickEventId">
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveQuickEvent">
+                    <i class="fas fa-save me-2"></i>Save Event
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="useful-links">
+                    <h5>Useful Links</h5>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home me-2"></i>Home</a></li>
+                        <li><a href="academics.html"><i class="fas fa-graduation-cap me-2"></i>Academic Programs</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-user-plus me-2"></i>Admissions</a></li>
+                        <li><a href="studentlife.html"><i class="fas fa-users me-2"></i>Student Life</a></li>
+                        <li><a href="news-event.html"><i class="fas fa-newspaper me-2"></i>News & Events</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope me-2"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact Information</h5>
+                <p class="footer-contact-info"><i class="fas fa-map-marker-alt me-3"></i> Corner of 58 & 127, Mandalay, Myanmar, 05051</p>
+                <p class="footer-contact-info"><i class="fas fa-phone me-3"></i><a href="tel:+9509786008294" class="phone">+95 09 786 008 294</a></p>
+                <p class="footer-contact-info"><i class="fas fa-envelope me-3"></i><a href="mailto:info@greatestguideline.edu.mm" class="phone">info@greatestguideline.edu.mm</a></p>
+                <h6 class="mt-3"><i class="fas fa-clock me-3"></i>Office Hours</h6>
+                <p class="mb-1 ms-5">Mon–Fri: 8:00 AM – 4:30 PM</p>
+                <p class="ms-5">Sat: 9:00 AM – 1:00 PM · Sun: Closed</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe to our newsletter for latest updates and news.</p>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address">
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                </form>
+                <div class="social-links">
+                    <h5>Follow Us</h5>
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 bg-white">
+
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2026 GGIS International School. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#" class="text-white me-3">Privacy Policy</a>
+                <a href="#" class="text-white">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Sample news data
+    let newsPosts = [
+        {
+            id: 1,
+            title: "Annual Sports Day 2024",
+            type: "event",
+            date: "2024-01-15",
+            eventDate: "2024-02-20",
+            content: "Join us for our annual sports day featuring various athletic competitions, games, and activities for all students. Parents are welcome to attend and cheer for their children.",
+            image: "./assets/img/student_life/image_01.jpg",
+            status: "active",
+            posted: "2024-01-15",
+            updated: "2024-01-20"
+        },
+        {
+            id: 2,
+            title: "School Holiday Notice",
+            type: "announcement",
+            date: "2024-01-18",
+            content: "Please be informed that the school will be closed for the upcoming holidays from January 25th to January 30th. Classes will resume on January 31st.",
+            image: "./assets/img/student_life/image_02.jpg",
+            status: "active",
+            posted: "2024-01-18",
+            updated: "2024-01-18"
+        },
+        {
+            id: 3,
+            title: "New Science Lab Opening",
+            type: "news",
+            date: "2024-01-20",
+            content: "We are excited to announce the opening of our new state-of-the-art science laboratory. This facility will provide students with hands-on learning experiences in physics, chemistry, and biology.",
+            image: "./assets/img/academic_program/image_01.jpg",
+            status: "active",
+            posted: "2024-01-20",
+            updated: "2024-01-20"
+        },
+        {
+            id: 4,
+            title: "Parent-Teacher Conference",
+            type: "event",
+            date: "2024-01-22",
+            eventDate: "2024-02-15",
+            content: "Parent-teacher conferences will be held to discuss student progress and address any concerns. Please schedule your appointment in advance.",
+            image: "./assets/img/student_life/image_03.jpg",
+            status: "active",
+            posted: "2024-01-22",
+            updated: "2024-01-22"
+        },
+        {
+            id: 5,
+            title: "Academic Excellence Awards",
+            type: "news",
+            date: "2024-01-25",
+            content: "Congratulations to our students who achieved academic excellence in the first semester. Awards will be presented during the upcoming assembly.",
+            image: "./assets/img/academic_program/image_02.jpg",
+            status: "inactive",
+            posted: "2024-01-25",
+            updated: "2024-01-25"
+        }
+    ];
+
+    let selectedNews = new Set();
+    let currentEditingId = null;
+    let currentDeletingId = null;
+
+    // Initialize the page
+    renderNewsTable();
+    updateStatistics();
+    updateNewsCardsPreview();
+    updateEventCalendar();
+
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+
+    searchInput.addEventListener('input', function() {
+        filterAndRenderNews();
+    });
+
+    clearSearch.addEventListener('click', function() {
+        searchInput.value = '';
+        filterAndRenderNews();
+    });
+
+    // Filter functionality
+    const typeFilter = document.getElementById('typeFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const monthFilter = document.getElementById('monthFilter');
+    const sortBy = document.getElementById('sortBy');
+
+    typeFilter.addEventListener('change', filterAndRenderNews);
+    statusFilter.addEventListener('change', filterAndRenderNews);
+    monthFilter.addEventListener('change', filterAndRenderNews);
+    sortBy.addEventListener('change', filterAndRenderNews);
+
+    // Select all functionality
+    const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+    const selectAllBtn = document.getElementById('selectAll');
+
+    selectAllCheckbox.addEventListener('change', function() {
+        if (this.checked) {
+            document.querySelectorAll('.news-checkbox').forEach(checkbox => {
+                checkbox.checked = true;
+                selectedNews.add(parseInt(checkbox.value));
+            });
+        } else {
+            document.querySelectorAll('.news-checkbox').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            selectedNews.clear();
+        }
+        updateBulkActions();
+    });
+
+    selectAllBtn.addEventListener('click', function() {
+        selectAllCheckbox.checked = true;
+        selectAllCheckbox.dispatchEvent(new Event('change'));
+    });
+
+    // Clear selection
+    document.getElementById('clearSelection').addEventListener('click', function() {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.dispatchEvent(new Event('change'));
+    });
+
+    // Bulk actions
+    document.getElementById('bulkActivate').addEventListener('click', function() {
+        bulkUpdateStatus('active');
+    });
+
+    document.getElementById('bulkDeactivate').addEventListener('click', function() {
+        bulkUpdateStatus('inactive');
+    });
+
+    document.getElementById('bulkDelete').addEventListener('click', function() {
+        if (confirm(`Are you sure you want to delete ${selectedNews.size} post(s)?`)) {
+            bulkDelete();
+        }
+    });
+
+    // Refresh buttons
+    document.getElementById('refreshList').addEventListener('click', function() {
+        location.reload();
+    });
+
+    document.getElementById('refreshPreview').addEventListener('click', function() {
+        updateNewsCardsPreview();
+    });
+
+    document.getElementById('refreshCalendar').addEventListener('click', function() {
+        updateEventCalendar();
+    });
+
+    // Type field change handler
+    document.getElementById('editType').addEventListener('change', function() {
+        const eventDateField = document.getElementById('eventDateField');
+        if (this.value === 'event') {
+            eventDateField.style.display = 'block';
+            document.getElementById('editEventDate').required = true;
+        } else {
+            eventDateField.style.display = 'none';
+            document.getElementById('editEventDate').required = false;
+            document.getElementById('editEventDate').value = '';
+        }
+    });
+
+    function filterAndRenderNews() {
+        let filteredNews = [...newsPosts];
+
+        // Apply search filter
+        const searchTerm = searchInput.value.toLowerCase();
+        if (searchTerm) {
+            filteredNews = filteredNews.filter(post => 
+                post.title.toLowerCase().includes(searchTerm) || 
+                post.content.toLowerCase().includes(searchTerm)
+            );
+        }
+
+        // Apply type filter
+        const type = typeFilter.value;
+        if (type) {
+            filteredNews = filteredNews.filter(post => post.type === type);
+        }
+
+        // Apply status filter
+        const status = statusFilter.value;
+        if (status) {
+            filteredNews = filteredNews.filter(post => post.status === status);
+        }
+
+        // Apply month filter
+        const month = monthFilter.value;
+        if (month) {
+            filteredNews = filteredNews.filter(post => {
+                const postMonth = new Date(post.date).getMonth() + 1;
+                return postMonth === parseInt(month);
+            });
+        }
+
+        // Apply sorting
+        const sortOption = sortBy.value;
+        filteredNews.sort((a, b) => {
+            switch(sortOption) {
+                case 'date': return new Date(b.date) - new Date(a.date);
+                case 'title': return a.title.localeCompare(b.title);
+                case 'type': return a.type.localeCompare(b.type);
+                case 'eventDate': 
+                    if (a.type === 'event' && b.type === 'event') {
+                        return new Date(a.eventDate) - new Date(b.eventDate);
+                    }
+                    return a.type === 'event' ? -1 : 1;
+                default: return new Date(b.date) - new Date(a.date);
+            }
+        });
+
+        renderNewsTable(filteredNews);
+    }
+
+    function renderNewsTable(newsList = newsPosts) {
+        const tbody = document.getElementById('newsTableBody');
+        tbody.innerHTML = '';
+
+        newsList.forEach(post => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>
+                    <input type="checkbox" class="form-check-input news-checkbox" value="${post.id}">
+                </td>
+                <td>
+                    <img src="${post.image}" alt="${post.title}" class="rounded" style="width: 60px; height: 40px; object-fit: cover;">
+                </td>
+                <td>
+                    <div class="fw-bold">${post.title}</div>
+                    <small class="text-muted">${post.content.substring(0, 100)}${post.content.length > 100 ? '...' : ''}</small>
+                </td>
+                <td>
+                    <span class="type-badge type-${post.type}">${post.type.toUpperCase()}</span>
+                </td>
+                <td>
+                    <div>${formatDate(post.date)}</div>
+                    ${post.eventDate ? `<small class="text-muted">Event: ${formatDate(post.eventDate)}</small>` : ''}
+                </td>
+                <td>
+                    <span class="badge ${post.status === 'active' ? 'status-active' : 'status-inactive'}">
+                        ${post.status.toUpperCase()}
+                    </span>
+                </td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn btn-sm btn-outline-primary" onclick="editNews(${post.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteNews(${post.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        // Add event listeners to checkboxes
+        document.querySelectorAll('.news-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const id = parseInt(this.value);
+                if (this.checked) {
+                    selectedNews.add(id);
+                } else {
+                    selectedNews.delete(id);
+                }
+                updateBulkActions();
+            });
+        });
+    }
+
+    function updateNewsCardsPreview() {
+        const container = document.getElementById('newsCardsPreview');
+        container.innerHTML = '';
+
+        const activeNews = newsPosts.filter(post => post.status === 'active').slice(0, 6);
+        
+        if (activeNews.length === 0) {
+            container.innerHTML = '<div class="col-12 text-center text-muted">No active news posts to display</div>';
+            return;
+        }
+
+        activeNews.forEach(post => {
+            const newsCard = document.createElement('div');
+            newsCard.className = 'col-md-4 col-sm-6 mb-4';
+            newsCard.innerHTML = `
+                <div class="news-card">
+                    <img src="${post.image}" alt="${post.title}">
+                    <div class="news-card-body">
+                        <span class="type-badge type-${post.type}">${post.type.toUpperCase()}</span>
+                        <h6 class="mt-2">${post.title}</h6>
+                        <p class="small text-muted">${post.content.substring(0, 80)}${post.content.length > 80 ? '...' : ''}</p>
+                        <small class="text-muted">${formatDate(post.date)}</small>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newsCard);
+        });
+    }
+
+    function updateEventCalendar() {
+        const calendar = document.getElementById('eventCalendarPreview');
+        const currentDate = new Date();
+        const currentMonth = currentDate.getMonth();
+        const currentYear = currentDate.getFullYear();
+        
+        // Get days in month
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        
+        // Month names
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                           'July', 'August', 'September', 'October', 'November', 'December'];
+        
+        // Get events for current month
+        const events = newsPosts.filter(post => 
+            post.type === 'event' && 
+            post.status === 'active' &&
+            new Date(post.eventDate).getMonth() === currentMonth &&
+            new Date(post.eventDate).getFullYear() === currentYear
+        );
+        
+        let calendarHTML = `
+            <thead>
+                <tr>
+                    <th colspan="7" class="text-center">${monthNames[currentMonth]} ${currentYear}</th>
+                </tr>
+                <tr>
+                    <th>Sun</th>
+                    <th>Mon</th>
+                    <th>Tue</th>
+                    <th>Wed</th>
+                    <th>Thu</th>
+                    <th>Fri</th>
+                    <th>Sat</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+        `;
+        
+        // Empty cells before first day
+        for (let i = 0; i < firstDay; i++) {
+            calendarHTML += '<td></td>';
+        }
+        
+        // Days of month
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dayEvents = events.filter(event => 
+                new Date(event.eventDate).getDate() === day
+            );
+            
+            const hasEvent = dayEvents.length > 0;
+            const clickable = hasEvent ? 'cursor-pointer' : '';
+            const eventTitles = dayEvents.map(e => e.title).join(', ');
+            
+            calendarHTML += `<td class="${hasEvent ? 'event-day' : ''} ${clickable}" 
+                                data-day="${day}" 
+                                data-month="${currentMonth}" 
+                                data-year="${currentYear}"
+                                title="${hasEvent ? eventTitles : 'Click to add event'}"
+                                onclick="handleCalendarClick(${day}, ${currentMonth}, ${currentYear})">
+                                ${day}
+                                ${hasEvent ? `<br><small class="text-dark fw-bold">${dayEvents.length} event(s)</small>` : ''}
+                            </td>`;
+            
+            // Start new row after Saturday
+            if ((day + firstDay) % 7 === 0) {
+                calendarHTML += '</tr><tr>';
+            }
+        }
+        
+        // Fill remaining cells
+        const remainingCells = (7 - ((daysInMonth + firstDay) % 7)) % 7;
+        for (let i = 0; i < remainingCells; i++) {
+            calendarHTML += `<td data-day="${daysInMonth + i + 1}" 
+                                data-month="${currentMonth}" 
+                                data-year="${currentYear}"
+                                onclick="handleCalendarClick(${daysInMonth + i + 1}, ${currentMonth}, ${currentYear})"
+                                title="Click to add event"
+                                style="cursor: pointer; opacity: 0.5;">
+                                ${daysInMonth + i + 1}
+                            </td>`;
+        }
+        
+        calendarHTML += '</tr></tbody>';
+        calendar.innerHTML = calendarHTML;
+    }
+
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function updateBulkActions() {
+        const bulkActions = document.getElementById('bulkActions');
+        const selectedCount = document.getElementById('selectedCount');
+        
+        if (selectedNews.size > 0) {
+            bulkActions.style.display = 'block';
+            selectedCount.textContent = selectedNews.size;
+        } else {
+            bulkActions.style.display = 'none';
+        }
+    }
+
+    function bulkUpdateStatus(status) {
+        selectedNews.forEach(id => {
+            const post = newsPosts.find(p => p.id === id);
+            if (post) {
+                post.status = status;
+                post.updated = new Date().toISOString().split('T')[0];
+            }
+        });
+        renderNewsTable();
+        updateStatistics();
+        updateNewsCardsPreview();
+        updateEventCalendar();
+        selectedNews.clear();
+        updateBulkActions();
+        showSuccessMessage(`Updated ${selectedNews.size} post(s) to ${status}`);
+    }
+
+    function bulkDelete() {
+        selectedNews.forEach(id => {
+            newsPosts = newsPosts.filter(p => p.id !== id);
+        });
+        renderNewsTable();
+        updateStatistics();
+        updateNewsCardsPreview();
+        updateEventCalendar();
+        selectedNews.clear();
+        updateBulkActions();
+        showSuccessMessage(`Deleted ${selectedNews.size} post(s)`);
+    }
+
+    // Edit News functionality
+    window.editNews = function(id) {
+        const post = newsPosts.find(p => p.id === id);
+        if (post) {
+            currentEditingId = id;
+            
+            // Populate edit form
+            document.getElementById('editNewsId').value = post.id;
+            document.getElementById('editTitle').value = post.title;
+            document.getElementById('editType').value = post.type;
+            document.getElementById('editDate').value = post.date;
+            document.getElementById('editEventDate').value = post.eventDate || '';
+            document.getElementById('editContent').value = post.content;
+            document.getElementById('currentImagePreview').src = post.image;
+            document.getElementById('editActive').checked = post.status === 'active';
+            
+            // Show/hide event date field
+            const eventDateField = document.getElementById('eventDateField');
+            if (post.type === 'event') {
+                eventDateField.style.display = 'block';
+                document.getElementById('editEventDate').required = true;
+            } else {
+                eventDateField.style.display = 'none';
+                document.getElementById('editEventDate').required = false;
+            }
+            
+            // Update character count
+            updateCharacterCount();
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('editNewsModal'));
+            modal.show();
+        }
+    };
+
+    // Delete News functionality
+    window.deleteNews = function(id) {
+        const post = newsPosts.find(p => p.id === id);
+        if (post) {
+            currentDeletingId = id;
+            
+            // Show delete confirmation
+            document.getElementById('deleteNewsDetails').innerHTML = `
+                <div class="news-item">
+                    <div class="news-item-header">
+                        <strong>${post.title}</strong>
+                    </div>
+                    <div class="news-item-content">
+                        <div class="mb-2">
+                            <span class="type-badge type-${post.type}">${post.type.toUpperCase()}</span>
+                            <span class="badge ${post.status === 'active' ? 'status-active' : 'status-inactive'} ms-2">
+                                ${post.status.toUpperCase()}
+                            </span>
+                        </div>
+                        <p class="mb-1"><strong>Date:</strong> ${formatDate(post.date)}</p>
+                        ${post.eventDate ? `<p class="mb-1"><strong>Event Date:</strong> ${formatDate(post.eventDate)}</p>` : ''}
+                        <p class="mb-1"><strong>Content:</strong> ${post.content.substring(0, 100)}${post.content.length > 100 ? '...' : ''}</p>
+                    </div>
+                </div>
+            `;
+            
+            const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            modal.show();
+        }
+    };
+
+    // Image replacement functionality
+    const replaceImageArea = document.getElementById('replaceImageArea');
+    const replaceImageFile = document.getElementById('replaceImageFile');
+
+    replaceImageArea.addEventListener('click', function() {
+        replaceImageFile.click();
+    });
+
+    replaceImageArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.classList.add('dragover');
+    });
+
+    replaceImageArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+    });
+
+    replaceImageArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+            handleImageReplacement(file);
+        }
+    });
+
+    replaceImageFile.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            handleImageReplacement(file);
+        }
+    });
+
+    function handleImageReplacement(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('newImagePreview').innerHTML = `
+                <div class="text-center">
+                    <img src="${e.target.result}" class="img-fluid rounded" style="max-height: 200px;">
+                    <p class="mt-2 mb-0"><small>New image selected</small></p>
+                </div>
+            `;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Character counter
+    document.getElementById('editContent').addEventListener('input', updateCharacterCount);
+
+    function updateCharacterCount() {
+        const content = document.getElementById('editContent').value;
+        document.getElementById('contentCharCount').textContent = content.length;
+        if (content.length > 2000) {
+            document.getElementById('editContent').value = content.substring(0, 2000);
+            document.getElementById('contentCharCount').textContent = 2000;
+        }
+    }
+
+    // Save News changes
+    document.getElementById('saveNewsChanges').addEventListener('click', function() {
+        const post = newsPosts.find(p => p.id === currentEditingId);
+        if (post) {
+            post.title = document.getElementById('editTitle').value;
+            post.type = document.getElementById('editType').value;
+            post.date = document.getElementById('editDate').value;
+            post.eventDate = document.getElementById('editEventDate').value;
+            post.content = document.getElementById('editContent').value;
+            post.status = document.getElementById('editActive').checked ? 'active' : 'inactive';
+            post.updated = new Date().toISOString().split('T')[0];
+            
+            renderNewsTable();
+            updateStatistics();
+            updateNewsCardsPreview();
+            updateEventCalendar();
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('editNewsModal'));
+            modal.hide();
+            
+            showSuccessMessage('News post updated successfully!');
+        }
+    });
+
+    // Confirm delete
+    document.getElementById('confirmDelete').addEventListener('click', function() {
+        newsPosts = newsPosts.filter(p => p.id !== currentDeletingId);
+        renderNewsTable();
+        updateStatistics();
+        updateNewsCardsPreview();
+        updateEventCalendar();
+        
+        const modal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
+        modal.hide();
+        
+        showSuccessMessage('News post deleted successfully!');
+    });
+
+    function updateStatistics() {
+        const total = newsPosts.length;
+        const active = newsPosts.filter(p => p.status === 'active').length;
+        const upcomingEvents = newsPosts.filter(p => 
+            p.type === 'event' && 
+            p.status === 'active' && 
+            new Date(p.eventDate) > new Date()
+        ).length;
+        const announcements = newsPosts.filter(p => p.type === 'announcement').length;
+        
+        document.getElementById('totalNews').textContent = total;
+        document.getElementById('activeNews').textContent = active;
+        document.getElementById('upcomingEvents').textContent = upcomingEvents;
+        document.getElementById('announcements').textContent = announcements;
+    }
+
+    function showSuccessMessage(message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
+        alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        alertDiv.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        setTimeout(function() {
+            alertDiv.remove();
+        }, 5000);
+    }
+
+    // Calendar click handler
+    window.handleCalendarClick = function(day, month, year) {
+        const selectedDate = new Date(year, month, day);
+        const dateString = formatDate(selectedDate);
+        
+        // Update modal title with selected date
+        document.getElementById('selectedDate').textContent = dateString;
+        document.getElementById('quickEventDate').value = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        
+        // Find events for this date
+        const dayEvents = newsPosts.filter(post => 
+            post.type === 'event' && 
+            new Date(post.eventDate).toDateString() === selectedDate.toDateString()
+        );
+        
+        // Populate events list
+        const eventsList = document.getElementById('dayEventsList');
+        if (dayEvents.length > 0) {
+            eventsList.innerHTML = `
+                <h6 class="mb-3">
+                    <i class="fas fa-list me-2"></i>Existing Events (${dayEvents.length})
+                </h6>
+                <div class="list-group">
+                    ${dayEvents.map(event => `
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">${event.title}</h6>
+                                    <p class="mb-1 small text-muted">${event.content.substring(0, 100)}${event.content.length > 100 ? '...' : ''}</p>
+                                    <small class="text-muted">Status: ${event.status}</small>
+                                </div>
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-primary btn-sm" onclick="editEventFromCalendar(${event.id})">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-outline-danger btn-sm" onclick="deleteEventFromCalendar(${event.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        } else {
+            eventsList.innerHTML = `
+                <div class="text-center text-muted py-3">
+                    <i class="fas fa-calendar-times fa-2x mb-2"></i>
+                    <p>No events scheduled for this date</p>
+                </div>
+            `;
+        }
+        
+        // Clear form
+        document.getElementById('quickEventTitle').value = '';
+        document.getElementById('quickEventContent').value = '';
+        document.getElementById('quickEventImage').value = '';
+        document.getElementById('quickEventId').value = '';
+        
+        // Show modal
+        const modal = new bootstrap.Modal(document.getElementById('calendarEventModal'));
+        modal.show();
+    };
+
+    // Edit event from calendar
+    window.editEventFromCalendar = function(eventId) {
+        const event = newsPosts.find(p => p.id === eventId);
+        if (event) {
+            // Close calendar modal
+            const calendarModal = bootstrap.Modal.getInstance(document.getElementById('calendarEventModal'));
+            calendarModal.hide();
+            
+            // Open edit modal
+            editNews(eventId);
+        }
+    };
+
+    // Delete event from calendar
+    window.deleteEventFromCalendar = function(eventId) {
+        if (confirm('Are you sure you want to delete this event?')) {
+            newsPosts = newsPosts.filter(p => p.id !== eventId);
+            
+            // Update calendar
+            updateEventCalendar();
+            updateStatistics();
+            updateNewsCardsPreview();
+            
+            // Refresh events list in modal
+            const selectedDate = document.getElementById('quickEventDate').value;
+            if (selectedDate) {
+                const date = new Date(selectedDate);
+                handleCalendarClick(date.getDate(), date.getMonth(), date.getFullYear());
+            }
+            
+            showSuccessMessage('Event deleted successfully!');
+        }
+    };
+
+    // Save quick event
+    document.getElementById('saveQuickEvent').addEventListener('click', function() {
+        const title = document.getElementById('quickEventTitle').value;
+        const content = document.getElementById('quickEventContent').value;
+        const eventDate = document.getElementById('quickEventDate').value;
+        const eventId = document.getElementById('quickEventId').value;
+        
+        if (!title || !content || !eventDate) {
+            alert('Please fill in all required fields');
+            return;
+        }
+        
+        if (eventId) {
+            // Update existing event
+            const event = newsPosts.find(p => p.id === parseInt(eventId));
+            if (event) {
+                event.title = title;
+                event.content = content;
+                event.eventDate = eventDate;
+                event.updated = new Date().toISOString().split('T')[0];
+            }
+        } else {
+            // Create new event
+            const newEvent = {
+                id: Math.max(...newsPosts.map(p => p.id)) + 1,
+                title: title,
+                type: "event",
+                date: new Date().toISOString().split('T')[0],
+                eventDate: eventDate,
+                content: content,
+                image: "./assets/img/student_life/image_01.jpg", // Default image
+                status: "active",
+                posted: new Date().toISOString().split('T')[0],
+                updated: new Date().toISOString().split('T')[0]
+            };
+            newsPosts.push(newEvent);
+        }
+        
+        // Update all views
+        renderNewsTable();
+        updateStatistics();
+        updateNewsCardsPreview();
+        updateEventCalendar();
+        
+        // Close modal
+        const modal = bootstrap.Modal.getInstance(document.getElementById('calendarEventModal'));
+        modal.hide();
+        
+        showSuccessMessage(eventId ? 'Event updated successfully!' : 'Event created successfully!');
+    });
+});
+</script>
+
+</body>
+</html>

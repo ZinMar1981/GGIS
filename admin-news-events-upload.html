@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin News & Events Upload | GGIS International School</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/logo/small_logo_background.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Flatpickr for date/time picker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .upload-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .nav-tabs .nav-link {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        .nav-tabs .nav-link.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .file-upload-area {
+            border: 3px dashed var(--primary);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .file-upload-area:hover {
+            border-color: var(--secondary);
+            background: #e3f2fd;
+        }
+        .file-upload-area.dragover {
+            border-color: var(--secondary);
+            background: #e3f2fd;
+        }
+        .preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            background: white;
+        }
+        .preview-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        .preview-item .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(220,53,69,0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .announcement-type-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #f8f9fa;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin: 0.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .announcement-type-badge.selected {
+            background: var(--primary);
+            color: white;
+        }
+        .announcement-type-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .event-type-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin: 0.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .event-type-badge.selected {
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .event-type-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .event-type-badge[data-type="academic"] { background: #007bff; color: white; }
+        .event-type-badge[data-type="sports"] { background: #28a745; color: white; }
+        .event-type-badge[data-type="cultural"] { background: #ffc107; color: black; }
+        .event-type-badge[data-type="meeting"] { background: #6c757d; color: white; }
+        .event-type-badge[data-type="community"] { background: #dc3545; color: white; }
+        .event-type-badge[data-type="holiday"] { background: #343a40; color: white; }
+        .recent-items {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .recent-item {
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #f8f9fa;
+            border-radius: 0 8px 8px 0;
+        }
+        .recent-item.announcement {
+            border-left-color: #dc3545;
+        }
+        .recent-item.event {
+            border-left-color: #28a745;
+        }
+        .recent-item.news {
+            border-left-color: #007bff;
+        }
+        .progress-container {
+            display: none;
+        }
+        .character-count {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Top Bar -->
+<div class="top-bar py-2 text-white">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white text-decoration-none" href="index.html">
+                <img src="assets/img/logo/logo_no_background.png" alt="GGIS Logo" class="top-bar-logo me-3" loading="lazy">
+                International School
+            </a>
+        </div>
+        <div>
+            <!-- Contact Info -->   
+            <i class="fas fa-phone"></i> <a class="top-bar-contact-info" href="tel:+9509786008294">+95 09 786 008 294</a> <i class="fas fa-envelope ms-5"></i> <a class="top-bar-contact-info" href="mailto:info@greatestguideline.edu.mm">info@greatestguideline.edu.mm</a>
+            <span class="social-icons">                
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a>                
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">Instagram</span></a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" class="text-white fs-5" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">YouTube</span></a>
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Header -->
+<div class="admin-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-newspaper me-3"></i>Admin News & Events
+                </h1>
+                <p class="lead mb-0">Manage news, announcements, and calendar events</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="admin-dashboard.html" class="btn btn-light me-2">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="news-event.html" class="btn btn-outline-light">
+                    <i class="fas fa-eye me-2"></i>View Page
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <!-- Upload Tabs -->
+                <div class="upload-section">
+                    <ul class="nav nav-tabs mb-4" id="uploadTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="news-tab" data-bs-toggle="tab" data-bs-target="#news" type="button" role="tab">
+                                <i class="fas fa-newspaper me-2"></i>News & Events
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="announcement-tab" data-bs-toggle="tab" data-bs-target="#announcement" type="button" role="tab">
+                                <i class="fas fa-bullhorn me-2"></i>School Announcements
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="calendar-tab" data-bs-toggle="tab" data-bs-target="#calendar" type="button" role="tab">
+                                <i class="fas fa-calendar-alt me-2"></i>Event Calendar
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="uploadTabContent">
+                        <!-- News & Events Tab -->
+                        <div class="tab-pane fade show active" id="news" role="tabpanel">
+                            <form id="newsUploadForm" enctype="multipart/form-data">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="mb-3">
+                                            <label for="newsTitle" class="form-label fw-bold">Title</label>
+                                            <input type="text" class="form-control" id="newsTitle" name="title" placeholder="Enter news/event title" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label for="newsDate" class="form-label fw-bold">Date</label>
+                                            <input type="date" class="form-control" id="newsDate" name="date" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="newsDescription" class="form-label fw-bold">Description</label>
+                                    <textarea class="form-control" id="newsDescription" name="description" rows="4" placeholder="Brief description of the news or event" required></textarea>
+                                    <div class="character-count">
+                                        <span id="newsCharCount">0</span> / 500 characters
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="newsContent" class="form-label fw-bold">Full Content</label>
+                                    <textarea class="form-control" id="newsContent" name="content" rows="6" placeholder="Detailed content (optional)"></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Featured Image</label>
+                                    <div class="file-upload-area" id="newsImageUpload">
+                                        <i class="fas fa-image fa-2x text-primary mb-2"></i>
+                                        <p>Click to upload image or drag & drop</p>
+                                        <small class="text-muted">Recommended size: 800x600px</small>
+                                        <input type="file" id="newsImage" name="image" accept="image/*" style="display: none;">
+                                    </div>
+                                    <div class="preview-container" id="newsImagePreview"></div>
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" class="btn btn-outline-secondary" id="clearNewsBtn">
+                                        <i class="fas fa-times me-2"></i>Clear Form
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Save News/Event
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- School Announcements Tab -->
+                        <div class="tab-pane fade" id="announcement" role="tabpanel">
+                            <form id="announcementUploadForm">
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Announcement Type</label>
+                                    <div class="announcement-type-selection">
+                                        <div class="announcement-type-badge" data-type="important">
+                                            <i class="fas fa-exclamation-triangle me-1"></i>Important Notice
+                                        </div>
+                                        <div class="announcement-type-badge" data-type="achievement">
+                                            <i class="fas fa-trophy me-1"></i>Achievement Alert
+                                        </div>
+                                        <div class="announcement-type-badge" data-type="program">
+                                            <i class="fas fa-calendar-plus me-1"></i>New Program
+                                        </div>
+                                        <div class="announcement-type-badge" data-type="general">
+                                            <i class="fas fa-bullhorn me-1"></i>General Update
+                                        </div>
+                                        <div class="announcement-type-badge" data-type="community">
+                                            <i class="fas fa-users me-1"></i>Community Event
+                                        </div>
+                                        <div class="announcement-type-badge" data-type="reminder">
+                                            <i class="fas fa-info-circle me-1"></i>Reminder
+                                        </div>
+                                    </div>
+                                    <input type="hidden" id="announcementType" name="type" required>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="mb-3">
+                                            <label for="announcementTitle" class="form-label fw-bold">Title</label>
+                                            <input type="text" class="form-control" id="announcementTitle" name="title" placeholder="Enter announcement title" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label for="announcementDate" class="form-label fw-bold">Post Date</label>
+                                            <input type="date" class="form-control" id="announcementDate" name="date" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="announcementMessage" class="form-label fw-bold">Message</label>
+                                    <textarea class="form-control" id="announcementMessage" name="message" rows="4" placeholder="Enter the announcement message" required></textarea>
+                                    <div class="character-count">
+                                        <span id="announcementCharCount">0</span> / 300 characters
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="announcementLink" class="form-label fw-bold">Link (Optional)</label>
+                                    <input type="url" class="form-control" id="announcementLink" name="link" placeholder="https://example.com">
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" class="btn btn-outline-secondary" id="clearAnnouncementBtn">
+                                        <i class="fas fa-times me-2"></i>Clear Form
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-bullhorn me-2"></i>Post Announcement
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Event Calendar Tab -->
+                        <div class="tab-pane fade" id="calendar" role="tabpanel">
+                            <form id="calendarUploadForm">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="eventTitle" class="form-label fw-bold">Event Title</label>
+                                            <input type="text" class="form-control" id="eventTitle" name="title" placeholder="Enter event title" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="mb-3">
+                                            <label for="eventDate" class="form-label fw-bold">Date</label>
+                                            <input type="date" class="form-control" id="eventDate" name="date" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="mb-3">
+                                            <label for="eventTime" class="form-label fw-bold">Time</label>
+                                            <input type="time" class="form-control" id="eventTime" name="time" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="eventLocation" class="form-label fw-bold">Location</label>
+                                            <input type="text" class="form-control" id="eventLocation" name="location" placeholder="e.g., Main Hall, Sports Ground" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Event Type</label>
+                                            <div class="event-type-selection">
+                                                <div class="event-type-badge" data-type="academic">
+                                                    <i class="fas fa-graduation-cap me-1"></i>Academic
+                                                </div>
+                                                <div class="event-type-badge" data-type="sports">
+                                                    <i class="fas fa-football-ball me-1"></i>Sports
+                                                </div>
+                                                <div class="event-type-badge" data-type="cultural">
+                                                    <i class="fas fa-theater-masks me-1"></i>Cultural
+                                                </div>
+                                                <div class="event-type-badge" data-type="meeting">
+                                                    <i class="fas fa-users me-1"></i>Meeting
+                                                </div>
+                                                <div class="event-type-badge" data-type="community">
+                                                    <i class="fas fa-hands-helping me-1"></i>Community
+                                                </div>
+                                                <div class="event-type-badge" data-type="holiday">
+                                                    <i class="fas fa-umbrella-beach me-1"></i>Holiday
+                                                </div>
+                                            </div>
+                                            <input type="hidden" id="eventType" name="type" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="eventDescription" class="form-label fw-bold">Description</label>
+                                    <textarea class="form-control" id="eventDescription" name="description" rows="3" placeholder="Brief description of the event"></textarea>
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" class="btn btn-outline-secondary" id="clearCalendarBtn">
+                                        <i class="fas fa-times me-2"></i>Clear Form
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-calendar-plus me-2"></i>Add to Calendar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Container -->
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar" role="progressbar" style="width: 0%"></div>
+                    </div>
+                    <p class="text-center mt-2 mb-0" id="progressText">Processing...</p>
+                </div>
+
+                <!-- Recent Items Section -->
+                <div class="upload-section">
+                    <h3 class="h3 mb-4">
+                        <i class="fas fa-history me-2 text-primary"></i>Recent Items
+                    </h3>
+                    <div class="recent-items" id="recentItems">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-inbox fa-3x mb-3"></i>
+                            <p>No recent items</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="useful-links">
+                    <h5>Useful Links</h5>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home me-2"></i>Home</a></li>
+                        <li><a href="academics.html"><i class="fas fa-graduation-cap me-2"></i>Academic Programs</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-user-plus me-2"></i>Admissions</a></li>
+                        <li><a href="studentlife.html"><i class="fas fa-users me-2"></i>Student Life</a></li>
+                        <li><a href="news-event.html"><i class="fas fa-newspaper me-2"></i>News & Events</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope me-2"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact Information</h5>
+                <p class="footer-contact-info"><i class="fas fa-map-marker-alt me-3"></i> Corner of 58 & 127, Mandalay, Myanmar, 05051</p>
+                <p class="footer-contact-info"><i class="fas fa-phone me-3"></i><a href="tel:+9509786008294" class="phone">+95 09 786 008 294</a></p>
+                <p class="footer-contact-info"><i class="fas fa-envelope me-3"></i><a href="mailto:info@greatestguideline.edu.mm" class="phone">info@greatestguideline.edu.mm</a></p>
+                <h6 class="mt-3"><i class="fas fa-clock me-3"></i>Office Hours</h6>
+                <p class="mb-1 ms-5">Mon–Fri: 8:00 AM – 4:30 PM</p>
+                <p class="ms-5">Sat: 9:00 AM – 1:00 PM · Sun: Closed</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe to our newsletter for the latest updates and news.</p>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address">
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                </form>
+                <div class="social-links">
+                    <h5>Follow Us</h5>
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 bg-white">
+
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2026 GGIS International School. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#" class="text-white me-3">Privacy Policy</a>
+                <a href="#" class="text-white">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<!-- Custom JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize date pickers
+    flatpickr("#newsDate", {
+        dateFormat: "Y-m-d",
+        maxDate: "today"
+    });
+    
+    flatpickr("#announcementDate", {
+        dateFormat: "Y-m-d",
+        maxDate: "today"
+    });
+    
+    flatpickr("#eventDate", {
+        dateFormat: "Y-m-d",
+        minDate: "today"
+    });
+
+    // News & Events Form
+    const newsForm = document.getElementById('newsUploadForm');
+    const newsImageUpload = document.getElementById('newsImageUpload');
+    const newsImageInput = document.getElementById('newsImage');
+    const newsImagePreview = document.getElementById('newsImagePreview');
+    const newsDescription = document.getElementById('newsDescription');
+    const newsCharCount = document.getElementById('newsCharCount');
+    let selectedNewsImage = null;
+
+    // Character counter for news description
+    newsDescription.addEventListener('input', function() {
+        const count = this.value.length;
+        newsCharCount.textContent = count;
+        if (count > 500) {
+            this.value = this.value.substring(0, 500);
+            newsCharCount.textContent = 500;
+        }
+    });
+
+    // News image upload
+    newsImageUpload.addEventListener('click', function() {
+        newsImageInput.click();
+    });
+
+    newsImageInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file && file.type.startsWith('image/')) {
+            selectedNewsImage = file;
+            displayNewsImagePreview(file);
+        }
+    });
+
+    // Drag and drop for news image
+    newsImageUpload.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.classList.add('dragover');
+    });
+
+    newsImageUpload.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+    });
+
+    newsImageUpload.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+            selectedNewsImage = file;
+            displayNewsImagePreview(file);
+        }
+    });
+
+    function displayNewsImagePreview(file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            newsImagePreview.innerHTML = `
+                <div class="preview-item">
+                    <img src="${e.target.result}" alt="Preview">
+                    <button type="button" class="remove-btn" onclick="removeNewsImage()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    window.removeNewsImage = function() {
+        selectedNewsImage = null;
+        newsImageInput.value = '';
+        newsImagePreview.innerHTML = '';
+    };
+
+    // Clear news form
+    document.getElementById('clearNewsBtn').addEventListener('click', function() {
+        newsForm.reset();
+        removeNewsImage();
+        newsCharCount.textContent = '0';
+    });
+
+    // News form submission
+    newsForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        saveItem('news', {
+            title: document.getElementById('newsTitle').value,
+            date: document.getElementById('newsDate').value,
+            description: document.getElementById('newsDescription').value,
+            content: document.getElementById('newsContent').value,
+            image: selectedNewsImage
+        });
+    });
+
+    // School Announcements Form
+    const announcementForm = document.getElementById('announcementUploadForm');
+    const announcementTypeBadges = document.querySelectorAll('.announcement-type-badge');
+    const announcementTypeInput = document.getElementById('announcementType');
+    const announcementMessage = document.getElementById('announcementMessage');
+    const announcementCharCount = document.getElementById('announcementCharCount');
+
+    // Character counter for announcement message
+    announcementMessage.addEventListener('input', function() {
+        const count = this.value.length;
+        announcementCharCount.textContent = count;
+        if (count > 300) {
+            this.value = this.value.substring(0, 300);
+            announcementCharCount.textContent = 300;
+        }
+    });
+
+    // Announcement type selection
+    announcementTypeBadges.forEach(badge => {
+        badge.addEventListener('click', function() {
+            announcementTypeBadges.forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+            announcementTypeInput.value = this.dataset.type;
+        });
+    });
+
+    // Clear announcement form
+    document.getElementById('clearAnnouncementBtn').addEventListener('click', function() {
+        announcementForm.reset();
+        announcementTypeBadges.forEach(b => b.classList.remove('selected'));
+        announcementCharCount.textContent = '0';
+    });
+
+    // Announcement form submission
+    announcementForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        saveItem('announcement', {
+            type: announcementTypeInput.value,
+            title: document.getElementById('announcementTitle').value,
+            date: document.getElementById('announcementDate').value,
+            message: document.getElementById('announcementMessage').value,
+            link: document.getElementById('announcementLink').value
+        });
+    });
+
+    // Event Calendar Form
+    const calendarForm = document.getElementById('calendarUploadForm');
+    const eventTypeBadges = document.querySelectorAll('.event-type-badge');
+    const eventTypeInput = document.getElementById('eventType');
+
+    // Event type selection
+    eventTypeBadges.forEach(badge => {
+        badge.addEventListener('click', function() {
+            eventTypeBadges.forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+            eventTypeInput.value = this.dataset.type;
+        });
+    });
+
+    // Clear calendar form
+    document.getElementById('clearCalendarBtn').addEventListener('click', function() {
+        calendarForm.reset();
+        eventTypeBadges.forEach(b => b.classList.remove('selected'));
+    });
+
+    // Calendar form submission
+    calendarForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        saveItem('event', {
+            title: document.getElementById('eventTitle').value,
+            date: document.getElementById('eventDate').value,
+            time: document.getElementById('eventTime').value,
+            location: document.getElementById('eventLocation').value,
+            type: eventTypeInput.value,
+            description: document.getElementById('eventDescription').value
+        });
+    });
+
+    // Save item function
+    function saveItem(type, data) {
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        
+        // Show progress
+        progressContainer.style.display = 'block';
+        let progress = 0;
+        
+        // Simulate save progress
+        const interval = setInterval(function() {
+            progress += Math.random() * 15;
+            if (progress > 100) progress = 100;
+            
+            progressBar.style.width = progress + '%';
+            progressText.textContent = `Saving... ${Math.round(progress)}%`;
+            
+            if (progress >= 100) {
+                clearInterval(interval);
+                progressText.textContent = 'Saved successfully!';
+                
+                // Add to recent items
+                addToRecentItems(type, data);
+                
+                // Reset after delay
+                setTimeout(function() {
+                    progressContainer.style.display = 'none';
+                    progressBar.style.width = '0%';
+                    progressText.textContent = 'Processing...';
+                    
+                    // Clear the appropriate form
+                    if (type === 'news') {
+                        document.getElementById('clearNewsBtn').click();
+                    } else if (type === 'announcement') {
+                        document.getElementById('clearAnnouncementBtn').click();
+                    } else if (type === 'event') {
+                        document.getElementById('clearCalendarBtn').click();
+                    }
+                    
+                    // Show success message
+                    showSuccessMessage(`${type.charAt(0).toUpperCase() + type.slice(1)} saved successfully!`);
+                }, 1000);
+            }
+        }, 200);
+    }
+
+    // Add to recent items
+    function addToRecentItems(type, data) {
+        const recentItems = document.getElementById('recentItems');
+        
+        // Remove empty state if exists
+        const emptyState = recentItems.querySelector('.text-center');
+        if (emptyState) {
+            emptyState.remove();
+        }
+        
+        const itemDiv = document.createElement('div');
+        itemDiv.className = `recent-item ${type}`;
+        
+        let icon = '';
+        let titleText = '';
+        
+        if (type === 'news') {
+            icon = 'fa-newspaper';
+            titleText = data.title;
+        } else if (type === 'announcement') {
+            icon = 'fa-bullhorn';
+            titleText = data.title;
+        } else if (type === 'event') {
+            icon = 'fa-calendar-alt';
+            titleText = `${data.title} - ${data.date}`;
+        }
+        
+        itemDiv.innerHTML = `
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h6 class="mb-1">
+                        <i class="fas ${icon} me-2"></i>${titleText}
+                    </h6>
+                    <small class="text-muted">
+                        ${new Date().toLocaleString()} - ${type.charAt(0).toUpperCase() + type.slice(1)}
+                    </small>
+                </div>
+                <button class="btn btn-sm btn-outline-danger" onclick="this.parentElement.parentElement.remove()">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `;
+        
+        recentItems.insertBefore(itemDiv, recentItems.firstChild);
+        
+        // Keep only last 10 items
+        const items = recentItems.querySelectorAll('.recent-item');
+        if (items.length > 10) {
+            items[items.length - 1].remove();
+        }
+    }
+
+    // Show success message
+    function showSuccessMessage(message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success alert-dismissible fade show';
+        alertDiv.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        const firstSection = document.querySelector('.upload-section');
+        firstSection.insertBefore(alertDiv, firstSection.firstChild);
+        
+        // Remove alert after 5 seconds
+        setTimeout(function() {
+            alertDiv.remove();
+        }, 5000);
+    }
+});
+</script>
+
+</body>
+</html>

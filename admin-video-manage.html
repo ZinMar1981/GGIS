@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Video Management | GGIS International School</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/logo/small_logo_background.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        .manage-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .video-item {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .video-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .video-item-header {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .video-item-content {
+            padding: 1rem;
+        }
+        .status-active {
+            background: #28a745;
+            color: white;
+        }
+        .status-inactive {
+            background: #6c757d;
+            color: white;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .search-filter {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .edit-modal .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .bulk-actions {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .stats-card {
+            border-left: 4px solid var(--primary);
+            background: #f8f9fa;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+        .video-gallery-preview {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        .video-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            background: white;
+        }
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        .video-thumbnail {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            position: relative;
+        }
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .video-card:hover .video-overlay {
+            opacity: 1;
+        }
+        .play-button {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        .video-info {
+            padding: 1rem;
+        }
+        .video-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        .video-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #999;
+        }
+        .category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .category-academic {
+            background: #007bff;
+            color: white;
+        }
+        .category-sports {
+            background: #28a745;
+            color: white;
+        }
+        .category-cultural {
+            background: #ffc107;
+            color: #212529;
+        }
+        .category-events {
+            background: #dc3545;
+            color: white;
+        }
+        .category-facilities {
+            background: #6f42c1;
+            color: white;
+        }
+        .video-upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .video-upload-area:hover {
+            border-color: var(--primary);
+            background: #f8f9fa;
+        }
+        .video-upload-area.dragover {
+            border-color: var(--primary);
+            background: #e3f2fd;
+        }
+        .view-mode-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .view-mode-toggle button {
+            flex: 1;
+        }
+        .video-embed {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #000;
+        }
+        .video-embed iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Top Bar -->
+<div class="top-bar py-2 text-white">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white text-decoration-none" href="index.html">
+                <img src="assets/img/logo/logo_no_background.png" alt="GGIS Logo" class="top-bar-logo me-3" loading="lazy">
+                International School
+            </a>
+        </div>
+        <div>
+            <!-- Contact Info -->   
+            <i class="fas fa-phone"></i> <a class="top-bar-contact-info" href="tel:+9509786008294">+95 09 786 008 294</a> <i class="fas fa-envelope ms-5"></i> <a class="top-bar-contact-info" href="mailto:info@greatestguideline.edu.mm">info@greatestguideline.edu.mm</a>
+            <span class="social-icons">                
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="visually-hidden">Facebook</span></a>                
+                <a href="https://www.instagram.com" target="_blank" rel="noopener" class="text-white me-3 fs-5" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">Instagram</span></a>
+                <a href="https://www.youtube.com" target="_blank" rel="noopener" class="text-white fs-5" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true" width="20" height="20"></i><span class="visually-hidden">YouTube</span></a>
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Header -->
+<div class="admin-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-video me-3"></i>Admin Video Management
+                </h1>
+                <p class="lead mb-0">Edit, delete, and manage all video gallery posts</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="admin-dashboard.html" class="btn btn-light me-2">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+                <a href="admin-video-upload.html" class="btn btn-outline-light">
+                    <i class="fas fa-plus me-2"></i>Add Videos
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <!-- Statistics Overview -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-video text-primary"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="totalVideos">18</h3>
+                                    <small class="text-muted">Total Videos</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-check-circle text-success"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="activeVideos">15</h3>
+                                    <small class="text-muted">Active</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-folder text-warning"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="totalCategories">5</h3>
+                                    <small class="text-muted">Categories</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="fas fa-eye text-info"></i>
+                                </div>
+                                <div>
+                                    <h3 class="mb-0" id="totalViews">3.2K</h3>
+                                    <small class="text-muted">Total Views</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Gallery Preview -->
+                <div class="video-gallery-preview">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">
+                            <i class="fas fa-eye me-2 text-primary"></i>Live Gallery Preview
+                        </h5>
+                        <button class="btn btn-sm btn-outline-secondary" id="refreshPreview">
+                            <i class="fas fa-sync-alt me-1"></i>Refresh
+                        </button>
+                    </div>
+                    
+                    <div class="video-grid" id="videoGalleryPreview">
+                        <!-- Video items will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="search-filter">
+                    <div class="row align-items-end">
+                        <div class="col-md-3">
+                            <label for="searchInput" class="form-label fw-bold">Search Videos</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="searchInput" placeholder="Search by title or description...">
+                                <button class="btn btn-outline-secondary" type="button" id="clearSearch">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="categoryFilter" class="form-label fw-bold">Category</label>
+                            <select class="form-select" id="categoryFilter">
+                                <option value="">All Categories</option>
+                                <option value="academic">Academic</option>
+                                <option value="sports">Sports</option>
+                                <option value="cultural">Cultural</option>
+                                <option value="events">Events</option>
+                                <option value="facilities">Facilities</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="statusFilter" class="form-label fw-bold">Status</label>
+                            <select class="form-select" id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="sortBy" class="form-label fw-bold">Sort By</label>
+                            <select class="form-select" id="sortBy">
+                                <option value="date">Upload Date</option>
+                                <option value="title">Title (A-Z)</option>
+                                <option value="category">Category</option>
+                                <option value="views">Most Viewed</option>
+                                <option value="duration">Duration</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="viewMode" class="form-label fw-bold">View Mode</label>
+                            <div class="view-mode-toggle">
+                                <button type="button" class="btn btn-outline-primary" id="gridViewBtn">
+                                    <i class="fas fa-th me-1"></i>Grid
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" id="listViewBtn">
+                                    <i class="fas fa-list me-1"></i>List
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="bulk-actions" id="bulkActions" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="me-3"><strong>Selected: <span id="selectedCount">0</span> items</strong></span>
+                            <button class="btn btn-success btn-sm me-2" id="bulkActivate">
+                                <i class="fas fa-check me-1"></i>Activate
+                            </button>
+                            <button class="btn btn-warning btn-sm me-2" id="bulkDeactivate">
+                                <i class="fas fa-pause me-1"></i>Deactivate
+                            </button>
+                            <button class="btn btn-danger btn-sm" id="bulkDelete">
+                                <i class="fas fa-trash me-1"></i>Delete Selected
+                            </button>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm" id="clearSelection">
+                            <i class="fas fa-times me-1"></i>Clear Selection
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Videos List Section -->
+                <div class="manage-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="h3 mb-0">
+                            <i class="fas fa-list me-2 text-primary"></i>Video Gallery List
+                        </h3>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-2" id="selectAll">
+                                <i class="fas fa-check-square me-1"></i>Select All
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="refreshList">
+                                <i class="fas fa-sync-alt me-1"></i>Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Grid View -->
+                    <div id="gridView" class="video-grid">
+                        <!-- Video items will be populated here -->
+                    </div>
+
+                    <!-- List View -->
+                    <div id="listView" class="table-responsive" style="display: none;">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th width="40">
+                                        <input type="checkbox" class="form-check-input" id="selectAllCheckbox">
+                                    </th>
+                                    <th>Preview</th>
+                                    <th>Title</th>
+                                    <th width="120">Category</th>
+                                    <th width="100">Duration</th>
+                                    <th width="100">Status</th>
+                                    <th width="120">Upload Date</th>
+                                    <th width="120">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="videoTableBody">
+                                <!-- Video items will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav aria-label="Video pagination">
+                        <ul class="pagination justify-content-center" id="pagination">
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Edit Video Modal -->
+<div class="modal fade" id="editVideoModal" tabindex="-1" aria-labelledby="editVideoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editVideoModalLabel">
+                    <i class="fas fa-edit me-2"></i>Edit Video
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body edit-modal">
+                <form id="editVideoForm">
+                    <input type="hidden" id="editVideoId">
+                    
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label for="editTitle" class="form-label fw-bold">Video Title</label>
+                                <input type="text" class="form-control" id="editTitle" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="editCategory" class="form-label fw-bold">Category</label>
+                                <select class="form-select" id="editCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="academic">Academic</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="cultural">Cultural</option>
+                                    <option value="events">Events</option>
+                                    <option value="facilities">Facilities</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editDuration" class="form-label fw-bold">Duration (MM:SS)</label>
+                                <input type="text" class="form-control" id="editDuration" placeholder="05:30" pattern="[0-9]{2}:[0-9]{2}">
+                                <div class="form-text">Format: MM:SS (e.g., 05:30)</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editUploadDate" class="form-label fw-bold">Upload Date</label>
+                                <input type="date" class="form-control" id="editUploadDate" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editDescription" class="form-label fw-bold">Description</label>
+                        <textarea class="form-control" id="editDescription" rows="4" required></textarea>
+                        <div class="form-text">Maximum 1000 characters</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editTags" class="form-label fw-bold">Tags (comma separated)</label>
+                                <input type="text" class="form-control" id="editTags" placeholder="students, education, learning">
+                                <div class="form-text">Add relevant tags for better searchability</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editVideographer" class="form-label fw-bold">Videographer</label>
+                                <input type="text" class="form-control" id="editVideographer" placeholder="Videographer name">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editVideoUrl" class="form-label fw-bold">Video URL</label>
+                        <input type="url" class="form-control" id="editVideoUrl" placeholder="https://youtube.com/watch?v=..." required>
+                        <div class="form-text">YouTube or Vimeo URL</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editThumbnailUrl" class="form-label fw-bold">Thumbnail URL</label>
+                        <input type="url" class="form-control" id="editThumbnailUrl" placeholder="https://img.youtube.com/vi/.../maxresdefault.jpg">
+                        <div class="form-text">Optional: Custom thumbnail URL</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="editActive">
+                            <label class="form-check-label" for="editActive">
+                                <strong>Active Video</strong>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveVideoChanges">
+                    <i class="fas fa-save me-2"></i>Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">
+                    <i class="fas fa-trash me-2 text-danger"></i>Confirm Delete
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this video?</p>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Warning:</strong> This action cannot be undone.
+                </div>
+                <div id="deleteVideoDetails"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDelete">
+                    <i class="fas fa-trash me-2"></i>Delete Video
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="useful-links">
+                    <h5>Useful Links</h5>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home me-2"></i>Home</a></li>
+                        <li><a href="academics.html"><i class="fas fa-graduation-cap me-2"></i>Academic Programs</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-user-plus me-2"></i>Admissions</a></li>
+                        <li><a href="studentlife.html"><i class="fas fa-users me-2"></i>Student Life</a></li>
+                        <li><a href="video-gallery.html"><i class="fas fa-video me-2"></i>Video Gallery</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope me-2"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Contact Information</h5>
+                <p class="footer-contact-info"><i class="fas fa-map-marker-alt me-3"></i> Corner of 58 & 127, Mandalay, Myanmar, 05051</p>
+                <p class="footer-contact-info"><i class="fas fa-phone me-3"></i><a href="tel:+9509786008294" class="phone">+95 09 786 008 294</a></p>
+                <p class="footer-contact-info"><i class="fas fa-envelope me-3"></i><a href="mailto:info@greatestguideline.edu.mm" class="phone">info@greatestguideline.edu.mm</a></p>
+                <h6 class="mt-3"><i class="fas fa-clock me-3"></i>Office Hours</h6>
+                <p class="mb-1 ms-5">Mon–Fri: 8:00 AM – 4:30 PM</p>
+                <p class="ms-5">Sat: 9:00 AM – 1:00 PM · Sun: Closed</p>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe to our newsletter for latest updates and news.</p>
+                <form class="mt-3">
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address">
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </div>
+                </form>
+                <div class="social-links">
+                    <h5>Follow Us</h5>
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 bg-white">
+
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2026 GGIS International School. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#" class="text-white me-3">Privacy Policy</a>
+                <a href="#" class="text-white">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Sample video data
+    let videos = [
+        {
+            id: 1,
+            title: "Science Lab Virtual Tour",
+            category: "academic",
+            description: "Take a virtual tour of our state-of-the-art science laboratory facilities and equipment.",
+            tags: ["science", "laboratory", "tour", "facilities"],
+            videographer: "School Media Team",
+            videoUrl: "https://www.youtube.com/watch?v=example1",
+            thumbnailUrl: "https://img.youtube.com/vi/example1/maxresdefault.jpg",
+            duration: "05:30",
+            views: 1250,
+            status: "active",
+            uploadDate: "2024-01-15",
+            updated: "2024-01-20"
+        },
+        {
+            id: 2,
+            title: "Annual Sports Day Highlights",
+            category: "sports",
+            description: "Exciting highlights from our annual sports day featuring various athletic competitions.",
+            tags: ["sports", "competition", "athletics", "highlights"],
+            videographer: "Sports Department",
+            videoUrl: "https://www.youtube.com/watch?v=example2",
+            thumbnailUrl: "https://img.youtube.com/vi/example2/maxresdefault.jpg",
+            duration: "08:45",
+            views: 2340,
+            status: "active",
+            uploadDate: "2024-01-18",
+            updated: "2024-01-18"
+        },
+        {
+            id: 3,
+            title: "Cultural Festival Performance",
+            category: "cultural",
+            description: "Students showcasing traditional dances and cultural performances during annual festival.",
+            tags: ["culture", "festival", "dance", "performance"],
+            videographer: "Cultural Department",
+            videoUrl: "https://www.youtube.com/watch?v=example3",
+            thumbnailUrl: "https://img.youtube.com/vi/example3/maxresdefault.jpg",
+            duration: "12:20",
+            views: 1870,
+            status: "active",
+            uploadDate: "2024-01-20",
+            updated: "2024-01-20"
+        },
+        {
+            id: 4,
+            title: "Graduation Ceremony 2024",
+            category: "events",
+            description: "Complete coverage of our graduation ceremony with speeches and award presentations.",
+            tags: ["graduation", "ceremony", "achievement", "celebration"],
+            videographer: "Professional Videography",
+            videoUrl: "https://www.youtube.com/watch?v=example4",
+            thumbnailUrl: "https://img.youtube.com/vi/example4/maxresdefault.jpg",
+            duration: "45:15",
+            views: 3450,
+            status: "active",
+            uploadDate: "2024-01-22",
+            updated: "2024-01-22"
+        },
+        {
+            id: 5,
+            title: "School Library Introduction",
+            category: "facilities",
+            description: "Introduction to our school library resources and digital learning facilities.",
+            tags: ["library", "resources", "digital", "learning"],
+            videographer: "School Media Team",
+            videoUrl: "https://www.youtube.com/watch?v=example5",
+            thumbnailUrl: "https://img.youtube.com/vi/example5/maxresdefault.jpg",
+            duration: "06:30",
+            views: 890,
+            status: "inactive",
+            uploadDate: "2024-01-25",
+            updated: "2024-01-25"
+        }
+    ];
+
+    let selectedVideos = new Set();
+    let currentEditingId = null;
+    let currentDeletingId = null;
+    let currentViewMode = 'grid';
+
+    // Initialize the page
+    renderVideos();
+    updateStatistics();
+    updateVideoGalleryPreview();
+
+    // View mode toggle
+    document.getElementById('gridViewBtn').addEventListener('click', function() {
+        currentViewMode = 'grid';
+        document.getElementById('gridView').style.display = 'grid';
+        document.getElementById('listView').style.display = 'none';
+        this.classList.add('btn-primary');
+        this.classList.remove('btn-outline-primary');
+        document.getElementById('listViewBtn').classList.add('btn-outline-secondary');
+        document.getElementById('listViewBtn').classList.remove('btn-secondary');
+    });
+
+    document.getElementById('listViewBtn').addEventListener('click', function() {
+        currentViewMode = 'list';
+        document.getElementById('gridView').style.display = 'none';
+        document.getElementById('listView').style.display = 'block';
+        this.classList.add('btn-secondary');
+        this.classList.remove('btn-outline-secondary');
+        document.getElementById('gridViewBtn').classList.add('btn-outline-primary');
+        document.getElementById('gridViewBtn').classList.remove('btn-primary');
+    });
+
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+
+    searchInput.addEventListener('input', function() {
+        filterAndRenderVideos();
+    });
+
+    clearSearch.addEventListener('click', function() {
+        searchInput.value = '';
+        filterAndRenderVideos();
+    });
+
+    // Filter functionality
+    const categoryFilter = document.getElementById('categoryFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const sortBy = document.getElementById('sortBy');
+
+    categoryFilter.addEventListener('change', filterAndRenderVideos);
+    statusFilter.addEventListener('change', filterAndRenderVideos);
+    sortBy.addEventListener('change', filterAndRenderVideos);
+
+    // Select all functionality
+    const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+    const selectAllBtn = document.getElementById('selectAll');
+
+    selectAllCheckbox.addEventListener('change', function() {
+        if (this.checked) {
+            document.querySelectorAll('.video-checkbox').forEach(checkbox => {
+                checkbox.checked = true;
+                selectedVideos.add(parseInt(checkbox.value));
+            });
+        } else {
+            document.querySelectorAll('.video-checkbox').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            selectedVideos.clear();
+        }
+        updateBulkActions();
+    });
+
+    selectAllBtn.addEventListener('click', function() {
+        selectAllCheckbox.checked = true;
+        selectAllCheckbox.dispatchEvent(new Event('change'));
+    });
+
+    // Clear selection
+    document.getElementById('clearSelection').addEventListener('click', function() {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.dispatchEvent(new Event('change'));
+    });
+
+    // Bulk actions
+    document.getElementById('bulkActivate').addEventListener('click', function() {
+        bulkUpdateStatus('active');
+    });
+
+    document.getElementById('bulkDeactivate').addEventListener('click', function() {
+        bulkUpdateStatus('inactive');
+    });
+
+    document.getElementById('bulkDelete').addEventListener('click', function() {
+        if (confirm(`Are you sure you want to delete ${selectedVideos.size} video(s)?`)) {
+            bulkDelete();
+        }
+    });
+
+    // Refresh buttons
+    document.getElementById('refreshList').addEventListener('click', function() {
+        location.reload();
+    });
+
+    document.getElementById('refreshPreview').addEventListener('click', function() {
+        updateVideoGalleryPreview();
+    });
+
+    function filterAndRenderVideos() {
+        let filteredVideos = [...videos];
+
+        // Apply search filter
+        const searchTerm = searchInput.value.toLowerCase();
+        if (searchTerm) {
+            filteredVideos = filteredVideos.filter(video => 
+                video.title.toLowerCase().includes(searchTerm) || 
+                video.description.toLowerCase().includes(searchTerm) ||
+                video.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+            );
+        }
+
+        // Apply category filter
+        const category = categoryFilter.value;
+        if (category) {
+            filteredVideos = filteredVideos.filter(video => video.category === category);
+        }
+
+        // Apply status filter
+        const status = statusFilter.value;
+        if (status) {
+            filteredVideos = filteredVideos.filter(video => video.status === status);
+        }
+
+        // Apply sorting
+        const sortOption = sortBy.value;
+        filteredVideos.sort((a, b) => {
+            switch(sortOption) {
+                case 'date': return new Date(b.uploadDate) - new Date(a.uploadDate);
+                case 'title': return a.title.localeCompare(b.title);
+                case 'category': return a.category.localeCompare(b.category);
+                case 'views': return b.views - a.views;
+                case 'duration': 
+                    const aDuration = a.duration.split(':').reduce((acc, time) => (60 * acc) + +time);
+                    const bDuration = b.duration.split(':').reduce((acc, time) => (60 * acc) + +time);
+                    return aDuration - bDuration;
+                default: return new Date(b.uploadDate) - new Date(a.uploadDate);
+            }
+        });
+
+        renderVideos(filteredVideos);
+    }
+
+    function renderVideos(videoList = videos) {
+        if (currentViewMode === 'grid') {
+            renderGridView(videoList);
+        } else {
+            renderListView(videoList);
+        }
+        updateVideoGalleryPreview();
+    }
+
+    function renderGridView(videoList) {
+        const gridView = document.getElementById('gridView');
+        gridView.innerHTML = '';
+
+        videoList.forEach(video => {
+            const videoCard = document.createElement('div');
+            videoCard.className = 'video-card';
+            videoCard.innerHTML = `
+                <div class="video-thumbnail position-relative">
+                    <img src="${video.thumbnailUrl}" alt="${video.title}" class="w-100 h-100" style="object-fit: cover;">
+                    <div class="video-overlay">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h6 class="video-title">${video.title}</h6>
+                    <p class="video-description">${video.description.substring(0, 80)}${video.description.length > 80 ? '...' : ''}</p>
+                    <div class="video-meta">
+                        <span class="category-badge category-${video.category}">${getCategoryName(video.category)}</span>
+                        <span><i class="fas fa-clock me-1"></i>${video.duration}</span>
+                    </div>
+                </div>
+                <div class="video-item-header mt-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <input type="checkbox" class="form-check-input video-checkbox" value="${video.id}">
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-outline-primary" onclick="editVideo(${video.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteVideo(${video.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            gridView.appendChild(videoCard);
+        });
+
+        // Add event listeners to checkboxes
+        document.querySelectorAll('.video-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const id = parseInt(this.value);
+                if (this.checked) {
+                    selectedVideos.add(id);
+                } else {
+                    selectedVideos.delete(id);
+                }
+                updateBulkActions();
+            });
+        });
+    }
+
+    function renderListView(videoList) {
+        const tbody = document.getElementById('videoTableBody');
+        tbody.innerHTML = '';
+
+        videoList.forEach(video => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>
+                    <input type="checkbox" class="form-check-input video-checkbox" value="${video.id}">
+                </td>
+                <td>
+                    <img src="${video.thumbnailUrl}" alt="${video.title}" class="rounded" style="width: 80px; height: 45px; object-fit: cover;">
+                </td>
+                <td>
+                    <div class="fw-bold">${video.title}</div>
+                    <small class="text-muted">${video.description.substring(0, 50)}${video.description.length > 50 ? '...' : ''}</small>
+                </td>
+                <td>
+                    <span class="category-badge category-${video.category}">${getCategoryName(video.category)}</span>
+                </td>
+                <td>
+                    <small>${video.duration}</small>
+                </td>
+                <td>
+                    <span class="badge ${video.status === 'active' ? 'status-active' : 'status-inactive'}">
+                        ${video.status.toUpperCase()}
+                    </span>
+                </td>
+                <td>
+                    <small>${formatDate(video.uploadDate)}</small>
+                </td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn btn-sm btn-outline-primary" onclick="editVideo(${video.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteVideo(${video.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        // Add event listeners to checkboxes
+        document.querySelectorAll('.video-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const id = parseInt(this.value);
+                if (this.checked) {
+                    selectedVideos.add(id);
+                } else {
+                    selectedVideos.delete(id);
+                }
+                updateBulkActions();
+            });
+        });
+    }
+
+    function updateVideoGalleryPreview() {
+        const gallery = document.getElementById('videoGalleryPreview');
+        gallery.innerHTML = '';
+
+        const activeVideos = videos.filter(video => video.status === 'active');
+        
+        if (activeVideos.length === 0) {
+            gallery.innerHTML = '<div class="col-12 text-center text-muted">No active videos to display</div>';
+            return;
+        }
+
+        activeVideos.forEach(video => {
+            const videoCard = document.createElement('div');
+            videoCard.className = 'video-card';
+            videoCard.innerHTML = `
+                <div class="video-thumbnail position-relative">
+                    <img src="${video.thumbnailUrl}" alt="${video.title}" class="w-100 h-100" style="object-fit: cover;">
+                    <div class="video-overlay">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h6 class="video-title">${video.title}</h6>
+                    <p class="video-description">${video.description.substring(0, 60)}${video.description.length > 60 ? '...' : ''}</p>
+                    <div class="video-meta">
+                        <span class="category-badge category-${video.category}">${getCategoryName(video.category)}</span>
+                        <span><i class="fas fa-clock me-1"></i>${video.duration}</span>
+                        <span><i class="fas fa-eye me-1"></i>${formatViews(video.views)}</span>
+                    </div>
+                </div>
+            `;
+            gallery.appendChild(videoCard);
+        });
+    }
+
+    function getCategoryName(category) {
+        const names = {
+            academic: 'Academic',
+            sports: 'Sports',
+            cultural: 'Cultural',
+            events: 'Events',
+            facilities: 'Facilities'
+        };
+        return names[category] || category;
+    }
+
+    function formatViews(views) {
+        if (views >= 1000) {
+            return (views / 1000).toFixed(1) + 'K';
+        }
+        return views.toString();
+    }
+
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function updateBulkActions() {
+        const bulkActions = document.getElementById('bulkActions');
+        const selectedCount = document.getElementById('selectedCount');
+        
+        if (selectedVideos.size > 0) {
+            bulkActions.style.display = 'block';
+            selectedCount.textContent = selectedVideos.size;
+        } else {
+            bulkActions.style.display = 'none';
+        }
+    }
+
+    function bulkUpdateStatus(status) {
+        selectedVideos.forEach(id => {
+            const video = videos.find(v => v.id === id);
+            if (video) {
+                video.status = status;
+                video.updated = new Date().toISOString().split('T')[0];
+            }
+        });
+        renderVideos();
+        updateStatistics();
+        selectedVideos.clear();
+        updateBulkActions();
+        showSuccessMessage(`Updated ${selectedVideos.size} video(s) to ${status}`);
+    }
+
+    function bulkDelete() {
+        selectedVideos.forEach(id => {
+            videos = videos.filter(v => v.id !== id);
+        });
+        renderVideos();
+        updateStatistics();
+        selectedVideos.clear();
+        updateBulkActions();
+        showSuccessMessage(`Deleted ${selectedVideos.size} video(s)`);
+    }
+
+    // Edit Video functionality
+    window.editVideo = function(id) {
+        const video = videos.find(v => v.id === id);
+        if (video) {
+            currentEditingId = id;
+            
+            // Populate edit form
+            document.getElementById('editVideoId').value = video.id;
+            document.getElementById('editTitle').value = video.title;
+            document.getElementById('editCategory').value = video.category;
+            document.getElementById('editDuration').value = video.duration;
+            document.getElementById('editUploadDate').value = video.uploadDate;
+            document.getElementById('editDescription').value = video.description;
+            document.getElementById('editTags').value = video.tags.join(', ');
+            document.getElementById('editVideographer').value = video.videographer;
+            document.getElementById('editVideoUrl').value = video.videoUrl;
+            document.getElementById('editThumbnailUrl').value = video.thumbnailUrl;
+            document.getElementById('editActive').checked = video.status === 'active';
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('editVideoModal'));
+            modal.show();
+        }
+    };
+
+    // Delete Video functionality
+    window.deleteVideo = function(id) {
+        const video = videos.find(v => v.id === id);
+        if (video) {
+            currentDeletingId = id;
+            
+            // Show delete confirmation
+            document.getElementById('deleteVideoDetails').innerHTML = `
+                <div class="text-center">
+                    <img src="${video.thumbnailUrl}" alt="${video.title}" class="img-fluid rounded mb-3" style="max-height: 150px;">
+                    <h6>${video.title}</h6>
+                    <p class="text-muted">${video.description.substring(0, 100)}${video.description.length > 100 ? '...' : ''}</p>
+                    <div class="mb-2">
+                        <span class="category-badge category-${video.category}">${getCategoryName(video.category)}</span>
+                        <span class="badge ${video.status === 'active' ? 'status-active' : 'status-inactive'} ms-2">
+                            ${video.status.toUpperCase()}
+                        </span>
+                    </div>
+                    <small>Duration: ${video.duration} | Views: ${formatViews(video.views)}</small>
+                </div>
+            `;
+            
+            const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            modal.show();
+        }
+    };
+
+    // Save Video changes
+    document.getElementById('saveVideoChanges').addEventListener('click', function() {
+        const video = videos.find(v => v.id === currentEditingId);
+        if (video) {
+            video.title = document.getElementById('editTitle').value;
+            video.category = document.getElementById('editCategory').value;
+            video.duration = document.getElementById('editDuration').value;
+            video.uploadDate = document.getElementById('editUploadDate').value;
+            video.description = document.getElementById('editDescription').value;
+            video.tags = document.getElementById('editTags').value.split(',').map(tag => tag.trim()).filter(tag => tag);
+            video.videographer = document.getElementById('editVideographer').value;
+            video.videoUrl = document.getElementById('editVideoUrl').value;
+            video.thumbnailUrl = document.getElementById('editThumbnailUrl').value;
+            video.status = document.getElementById('editActive').checked ? 'active' : 'inactive';
+            video.updated = new Date().toISOString().split('T')[0];
+            
+            renderVideos();
+            updateStatistics();
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('editVideoModal'));
+            modal.hide();
+            
+            showSuccessMessage('Video updated successfully!');
+        }
+    });
+
+    // Confirm delete
+    document.getElementById('confirmDelete').addEventListener('click', function() {
+        videos = videos.filter(v => v.id !== currentDeletingId);
+        renderVideos();
+        updateStatistics();
+        
+        const modal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
+        modal.hide();
+        
+        showSuccessMessage('Video deleted successfully!');
+    });
+
+    function updateStatistics() {
+        const total = videos.length;
+        const active = videos.filter(v => v.status === 'active').length;
+        const categories = [...new Set(videos.map(v => v.category))].length;
+        const totalViews = videos.reduce((sum, v) => sum + v.views, 0);
+        
+        document.getElementById('totalVideos').textContent = total;
+        document.getElementById('activeVideos').textContent = active;
+        document.getElementById('totalCategories').textContent = categories;
+        document.getElementById('totalViews').textContent = formatViews(totalViews);
+    }
+
+    function showSuccessMessage(message) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = 'alert alert-success alert-dismissible fade show position-fixed';
+        alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        alertDiv.innerHTML = `
+            <i class="fas fa-check-circle me-2"></i>${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(alertDiv);
+        
+        setTimeout(function() {
+            alertDiv.remove();
+        }, 5000);
+    }
+});
+</script>
+
+</body>
+</html>
